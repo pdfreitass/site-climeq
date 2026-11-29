@@ -21,3 +21,9 @@ reescreve o Caddyfile e tira o site do ar.
 - `img/`: fotos da clínica (webp) e o logo oficial da SulAmérica (`sulamerica.svg`, do Relato Integrado 2025 via Wikimedia Commons).
 
 Para ver no PC: `python -m http.server 5610 --directory C:\Users\pedro\site-climeq` e abrir http://localhost:5610.
+
+## Publicar (o site novo está no ar desde 29/11/2026)
+O Caddy serve `/var/www/climeq-site` (bloco `clinicaclimeq.com.br` em `/etc/caddy/Caddyfile`; não mexer no Caddyfile).
+A cópia do site anterior ficou em `/var/www/climeq-site.antes-20261129`.
+
+    tar -cf - --exclude=.git --exclude=README.md --exclude=.gitignore . | ssh climeq "mkdir -p /tmp/site-novo && tar -xf - -C /tmp/site-novo && cp -a /tmp/site-novo/. /var/www/climeq-site/ && chmod -R a+rX /var/www/climeq-site && rm -rf /tmp/site-novo"
