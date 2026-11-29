@@ -543,5 +543,16 @@ html:not(.classico) .botao-linha:not(:hover) { background: rgba(255, 255, 255, .
 }
 html:not(.classico) .galeria-pontos button::before { background: rgba(20, 83, 45, .22); }
 html:not(.classico) .galeria-pontos button[aria-pressed="true"]::before { background: var(--verde-700); }
-html:not(.classico) .hero > .container { position: relative; }
+html:not(.classico) .hero > .container { position: relative; z-index: 1; }
 html:not(.classico) .credenciais li > span, html:not(.classico) .credenciais a > span { color: #2c4536; }
+/* Logo reconhecível como papel de parede (como o escudo de um time): fixo no centro do ecrã,
+   levemente desfocado e transparente; aparece entre as secções enquanto se rola. */
+html:not(.classico) body::after {
+  content: ""; position: fixed; z-index: -1; pointer-events: none;
+  left: 50%; top: 50%; width: min(78vmin, 820px); aspect-ratio: 1; transform: translate(-50%, -46%);
+  background: url("logo-climeq.png") center / contain no-repeat;
+  filter: blur(2px) saturate(115%); opacity: .14;
+}
+@media (max-width: 640px) {
+  html:not(.classico) body::after { width: 96vw; opacity: .11; }
+}
