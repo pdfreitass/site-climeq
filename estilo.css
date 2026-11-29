@@ -345,7 +345,7 @@ h1 { font-size: clamp(2.3rem, 4.4vw, 4.4rem); font-weight: 680; letter-spacing: 
   .credenciais li:nth-child(4) { border-left: 0; padding-left: 0; }
   .esp-lista { grid-template-columns: repeat(2, 1fr); }
   .exames-grade { grid-template-columns: 1fr; }
-  .exames-painel { position: static; }
+  .exames-painel { position: relative; top: auto; }
   .bento { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 1099px) {
@@ -465,10 +465,12 @@ h1 { font-size: clamp(2.3rem, 4.4vw, 4.4rem); font-weight: 680; letter-spacing: 
 /* Projeto Ipê */
 .ipe { padding: 104px 0 0; }
 .ipe-caixa { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; border-radius: var(--raio); overflow: hidden;
-  background: #fffbea; border: 1px solid #f3e3a1; }
+  background: #fdf9e8; border: 1px solid #f3e3a1; }
 .ipe-texto { padding: 52px; }
 .ipe-selo { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #8a6400; }
-.ipe-selo .ic { width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: #fde68a; color: #6b4e00; }
+.ipe-topo { display: flex; align-items: center; gap: 18px; margin: -16px 0 4px -12px; }
+.ipe-logo { width: 170px; height: 170px; flex: none; }
+.ipe-selo { line-height: 1.35; }
 .ipe-texto h2 { margin-top: 16px; max-width: 14em; text-wrap: balance; }
 .ipe-texto > p { margin-top: 16px; color: var(--suave); max-width: 34em; }
 .ipe-publico { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -497,5 +499,6 @@ h1 { font-size: clamp(2.3rem, 4.4vw, 4.4rem); font-weight: 680; letter-spacing: 
   .ipe { padding-top: 72px; }
   .ipe-texto, .ipe-lado { padding: 30px 22px; }
   .ipe-equipe { grid-template-columns: 1fr; }
+  .ipe-logo { width: 130px; height: 130px; }
   .galeria-fotos { aspect-ratio: 16 / 11; }
 }
