@@ -27,3 +27,6 @@ O Caddy serve `/var/www/climeq-site` (bloco `clinicaclimeq.com.br` em `/etc/cadd
 A cópia do site anterior ficou em `/var/www/climeq-site.antes-20261129`.
 
     tar -cf - --exclude=.git --exclude=README.md --exclude=.gitignore . | ssh climeq "mkdir -p /tmp/site-novo && tar -xf - -C /tmp/site-novo && cp -a /tmp/site-novo/. /var/www/climeq-site/ && chmod -R a+rX /var/www/climeq-site && rm -rf /tmp/site-novo"
+
+**Cache:** o servidor não manda `Cache-Control`, por isso o navegador guarda o CSS/JS antigo. A cada publicação com
+mudanças em `estilo.css`, `site.js` ou `icones.svg`, trocar a versão `?v=...` nos dois HTML (está em todos os links).
