@@ -505,24 +505,24 @@ h1 { font-size: clamp(2.3rem, 4.4vw, 4.4rem); font-weight: 680; letter-spacing: 
 
 /* ---- v3: fundo verde desfocado (estilo papel de parede) e logo esbatido no topo ----
    Para ver a versão anterior, abrir com ?classico no endereço. */
-html:not(.classico) body { background: #f1f8f3; }
+html:not(.classico) body { background: #e2f1e6; }
 html:not(.classico) body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(60vmax 45vmax at 8% 4%, rgba(22, 163, 74, .16), transparent 62%),
-    radial-gradient(55vmax 40vmax at 96% 18%, rgba(56, 132, 214, .12), transparent 60%),
-    radial-gradient(70vmax 50vmax at 70% 100%, rgba(134, 205, 150, .22), transparent 65%),
-    radial-gradient(45vmax 35vmax at 0% 85%, rgba(22, 101, 52, .08), transparent 60%),
-    #f1f8f3;
+    radial-gradient(60vmax 45vmax at 8% 4%, rgba(22, 163, 74, .38), transparent 62%),
+    radial-gradient(55vmax 40vmax at 96% 18%, rgba(56, 132, 214, .30), transparent 60%),
+    radial-gradient(70vmax 50vmax at 70% 100%, rgba(74, 180, 104, .42), transparent 65%),
+    radial-gradient(45vmax 35vmax at 0% 85%, rgba(22, 101, 52, .22), transparent 60%),
+    #e2f1e6;
 }
-html:not(.classico) .topo { background: rgba(246, 251, 247, .78); }
+html:not(.classico) .topo { background: rgba(236, 246, 239, .82); }
 html:not(.classico) .hero,
 html:not(.classico) .especialidades,
 html:not(.classico) .convenio { background: transparent; }
 html:not(.classico) .hero::before {
-  right: -6%; top: 50%; width: min(820px, 62vw); aspect-ratio: 1; transform: translateY(-50%);
+  right: auto; left: 22%; top: 50%; width: min(1100px, 80vw); aspect-ratio: 1; transform: translateY(-50%);
   background: url("logo-climeq.png") center / contain no-repeat;
-  filter: blur(46px) saturate(140%); opacity: .28;
+  filter: blur(70px) saturate(160%); opacity: .55;
 }
 html:not(.classico) .bento-item:not(.bento-destaque):not(.bento-foto):not(.bento-local),
 html:not(.classico) .conv-grade article:not(.conv-particular),
@@ -543,3 +543,5 @@ html:not(.classico) .botao-linha:not(:hover) { background: rgba(255, 255, 255, .
 }
 html:not(.classico) .galeria-pontos button::before { background: rgba(20, 83, 45, .22); }
 html:not(.classico) .galeria-pontos button[aria-pressed="true"]::before { background: var(--verde-700); }
+html:not(.classico) .hero > .container { position: relative; }
+html:not(.classico) .credenciais li > span, html:not(.classico) .credenciais a > span { color: #2c4536; }
