@@ -159,11 +159,122 @@
     document.querySelectorAll(".revelar").forEach(function (el) { revelador.observe(el); });
   }
 
+  var MENOS_MOVIMENTO = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /** Fotos do hero a rodar a cada 5 s; pausa com o rato por cima, com o foco ou com o separador escondido. */
+  function ligarGaleria() {
+    var galeria = document.querySelector(".hero-galeria");
+    if (!galeria) return;
+    var itens = galeria.querySelectorAll(".galeria-item");
+    var pontos = galeria.querySelectorAll(".galeria-pontos button");
+    var legenda = galeria.querySelector(".galeria-legenda");
+    var atual = 0;
+    var relogio = null;
+    var INTERVALO_MS = 5000;
+
+    function mostrar(i) {
+      atual = (i + itens.length) % itens.length;
+      itens.forEach(function (el, n) { el.classList.toggle("ativa", n === atual); });
+      pontos.forEach(function (b, n) { b.setAttribute("aria-pressed", String(n === atual)); });
+      legenda.textContent = itens[atual].getAttribute("data-legenda");
+    }
+    function parar() { clearInterval(relogio); relogio = null; }
+    function andar() {
+      if (MENOS_MOVIMENTO || relogio) return;
+      relogio = setInterval(function () { mostrar(atual + 1); }, INTERVALO_MS);
+    }
+    pontos.forEach(function (b, n) {
+      b.addEventListener("click", function () { parar(); mostrar(n); andar(); });
+    });
+    galeria.addEventListener("mouseenter", parar);
+    galeria.addEventListener("mouseleave", andar);
+    galeria.addEventListener("focusin", parar);
+    galeria.addEventListener("focusout", andar);
+    document.addEventListener("visibilitychange", function () { document.hidden ? parar() : andar(); });
+    andar();
+  }
+
+  /** Atalhos do hero: preenchem a busca de especialidades e levam até lá. */
+  function ligarAtalhos() {
+    var campo = document.getElementById("busca-esp");
+    var todas = document.querySelector('.filtro[data-filtro="todas"]');
+    document.querySelectorAll("[data-atalho]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (!campo) return;
+        if (todas) todas.click();
+        campo.value = a.getAttribute("data-atalho");
+        campo.dispatchEvent(new Event("input"));
+      });
+    });
+  }
+
+  /** Recepção aberta ou fechada agora, pela hora de Teresópolis (seg a sex, 8h às 21h). */
+  function estadoRecepcao(agora) {
+    var partes = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Sao_Paulo", weekday: "short", hour: "numeric", minute: "numeric", hour12: false
+    }).formatToParts(agora);
+    var valor = function (tipo) { return (partes.find(function (p) { return p.type === tipo; }) || {}).value; };
+    var dia = valor("weekday");
+    var minutos = (parseInt(valor("hour"), 10) % 24) * 60 + parseInt(valor("minute"), 10);
+    var util = ["Mon", "Tue", "Wed", "Thu", "Fri"].indexOf(dia) !== -1;
+    var ABRE = 8 * 60, FECHA = 21 * 60;
+    if (util && minutos >= ABRE && minutos < FECHA) return { aberta: true, texto: "Recepção aberta agora, até às 21h" };
+    var abreHoje = util && minutos < ABRE;
+    var amanhaUtil = ["Mon", "Tue", "Wed", "Thu"].indexOf(dia) !== -1;
+    var quando = abreHoje ? "hoje às 8h" : amanhaUtil ? "amanhã às 8h" : "segunda às 8h";
+    return { aberta: false, texto: "Recepção fechada agora. Abre " + quando + "." };
+  }
+
+  function ligarEstado() {
+    var alvos = document.querySelectorAll("[data-estado-recepcao]");
+    if (!alvos.length || !window.Intl) return;
+    function atualizar() {
+      var e = estadoRecepcao(new Date());
+      alvos.forEach(function (el) {
+        el.textContent = el.classList.contains("estado-mini") ? (e.aberta ? "Aberta agora" : "Fechada agora") : e.texto;
+        el.classList.toggle("aberta", e.aberta);
+        el.hidden = false;
+      });
+    }
+    atualizar();
+    setInterval(atualizar, 60000);
+  }
+
+  /** Números que contam até ao valor quando aparecem no ecrã. */
+  function ligarContadores() {
+    var numeros = document.querySelectorAll("[data-contar]");
+    if (MENOS_MOVIMENTO || !numeros.length || !("IntersectionObserver" in window)) return;
+    var DURACAO_MS = 1400;
+    function contar(el) {
+      var alvo = parseFloat(el.getAttribute("data-contar"));
+      var casas = parseInt(el.getAttribute("data-casas") || "0", 10);
+      var inicio = null;
+      function passo(t) {
+        if (inicio === null) inicio = t;
+        var p = Math.min((t - inicio) / DURACAO_MS, 1);
+        var suave = 1 - Math.pow(1 - p, 3);
+        el.textContent = (alvo * suave).toFixed(casas).replace(".", ",");
+        if (p < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { obs.unobserve(e.target); contar(e.target); }
+      });
+    }, { threshold: 0.6 });
+    numeros.forEach(function (el) { obs.observe(el); });
+  }
+
   document.documentElement.classList.add("js");
   ligarWhatsApp();
   ligarMenu();
   ligarBusca();
   ligarObservadores();
+  ligarGaleria();
+  ligarAtalhos();
+  ligarEstado();
+  ligarContadores();
 
   window.Climeq = { linkWhatsApp: linkWhatsApp, mensagemEspecialidade: mensagemEspecialidade, mensagemExame: mensagemExame };
 })();
