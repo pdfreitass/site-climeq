@@ -5,30 +5,45 @@
 <meta name="facebook-domain-verification" content="k36n7z1na93mchb3463mu8yv4tmu1d" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Climeq · Clínica Médica Multidisciplinar em Teresópolis</title>
-<meta name="description" content="Climeq – Clínica Médica Multidisciplinar em Teresópolis (RJ). Clínica geral, psiquiatria e mais de 20 especialidades, exames com resultado na hora, consultas particulares a preço popular e convênio SulAmérica.">
+<meta name="description" content="Climeq, clínica médica multidisciplinar em Teresópolis (RJ) há 27 anos. Mais de 20 especialidades, exames, consultas particulares a preço popular e convênio SulAmérica. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#14532d">
+<link rel="canonical" href="https://clinicaclimeq.com.br/">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/atendimento.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="estilo.css">
-<link rel="canonical" href="https://clinicaclimeq.com.br/">
+<script>document.documentElement.classList.add("js")</script>
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Climeq">
 <meta property="og:title" content="Climeq · Clínica Médica Multidisciplinar em Teresópolis">
-<meta property="og:description" content="Clínica geral, psiquiatria e mais de 20 especialidades em Teresópolis. Consultas a preço popular e convênio SulAmérica.">
+<meta property="og:description" content="Há 27 anos cuidando de Teresópolis. Mais de 20 especialidades, exames, consultas a preço popular e convênio SulAmérica.">
 <meta property="og:url" content="https://clinicaclimeq.com.br/">
 <meta property="og:image" content="https://clinicaclimeq.com.br/logo-climeq.png">
+<meta property="og:image:alt" content="Logotipo da Climeq">
 <meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MedicalClinic",
+  "@id": "https://clinicaclimeq.com.br/#clinica",
   "name": "Climeq – Clínica Médica Multidisciplinar",
   "alternateName": ["Climeq", "Clínica Climeq", "Climeq Teresópolis"],
   "legalName": "Clínica Médica Equipe Multidisciplinar Ltda",
   "taxID": "31.901.260/0001-61",
   "url": "https://clinicaclimeq.com.br/",
   "logo": "https://clinicaclimeq.com.br/logo-climeq.png",
-  "image": "https://clinicaclimeq.com.br/logo-climeq.png",
-  "description": "Clínica médica multidisciplinar em Teresópolis (RJ), com clínica geral, psiquiatria e mais de 20 especialidades, exames com laudo, consultas particulares a preço popular e convênio SulAmérica.",
+  "image": ["https://clinicaclimeq.com.br/logo-climeq.png", "https://clinicaclimeq.com.br/img/consultorio.webp"],
+  "description": "Clínica médica multidisciplinar em Teresópolis (RJ) há 27 anos, com clínica geral, psiquiatria e mais de 20 especialidades, exames com laudo, consultas particulares a preço popular e convênio SulAmérica.",
   "telephone": "+55-21-2742-1431",
+  "contactPoint": [{
+    "@type": "ContactPoint",
+    "telephone": "+55-21-98986-4137",
+    "contactType": "customer service",
+    "areaServed": "BR",
+    "availableLanguage": "Portuguese"
+  }],
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Avenida Delfim Moreira, 598, 1º andar",
@@ -37,7 +52,7 @@
     "postalCode": "25953-235",
     "addressCountry": "BR"
   },
-  "areaServed": "Teresópolis",
+  "areaServed": {"@type": "City", "name": "Teresópolis"},
   "openingHoursSpecification": [{
     "@type": "OpeningHoursSpecification",
     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -56,181 +71,451 @@
 </script>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<div id="topo-sentinela" aria-hidden="true"></div>
 
-<header class="topo">
+<header class="topo" id="topo">
   <div class="container topo-linha">
     <a class="marca" href="#inicio" aria-label="Climeq, início">
-      <img class="marca-logo" src="logo-climeq.png" width="48" height="48" alt="">
-      <span><strong>Climeq</strong><small>Clínica Médica Multidisciplinar</small></span>
+      <img class="marca-logo" src="logo-climeq.png" width="44" height="44" alt="">
+      <span class="marca-nome"><strong>Climeq</strong><small>Clínica Médica Multidisciplinar</small></span>
     </a>
-    <nav class="menu" aria-label="Seções">
+    <nav class="menu" id="menu" aria-label="Seções do site">
       <a href="#a-climeq">A Climeq</a>
       <a href="#especialidades">Especialidades</a>
       <a href="#exames">Exames</a>
       <a href="#convenio">Convênio</a>
       <a href="#contato">Contato</a>
+      <a class="botao botao-zap menu-zap" href="https://wa.me/5521989864137" data-wa-geral>
+        <svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar pelo WhatsApp</a>
     </nav>
-    <a class="botao botao-zap topo-botao" href="https://wa.me/5521989864137">Agendar pelo WhatsApp</a>
+    <a class="botao botao-zap topo-zap" href="https://wa.me/5521989864137" data-wa-geral aria-label="Agendar pelo WhatsApp">
+      <svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg><span>Agendar pelo WhatsApp</span></a>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+      <svg class="ic ic-abrir" aria-hidden="true"><use href="icones.svg#i-menu"/></svg>
+      <svg class="ic ic-fechar" aria-hidden="true"><use href="icones.svg#i-x"/></svg>
+    </button>
   </div>
 </header>
 
-<main id="inicio">
-  <section class="hero">
+<main id="conteudo">
+  <section class="hero" id="inicio" aria-labelledby="hero-titulo">
     <div class="container hero-grade">
-      <div>
-        <p class="selo">Teresópolis · RJ · há 27 anos cuidando de você</p>
-        <h1>Sua saúde em primeiro lugar.</h1>
-        <p class="hero-texto">Clínica geral, psiquiatria e mais de 20 especialidades num só lugar, com
-          <strong>consultas particulares a preço popular</strong> e atendimento pelo <strong>convênio SulAmérica</strong>.</p>
+      <div class="hero-texto">
+        <p class="sobretitulo">Há 27 anos em Teresópolis</p>
+        <h1 id="hero-titulo">Sua saúde merece cuidado, atenção e confiança.</h1>
+        <p class="hero-sub">Mais de 20 especialidades num só lugar, com atendimento humanizado e consultas
+          particulares a preço acessível.</p>
         <div class="hero-botoes">
-          <a class="botao botao-zap" href="https://wa.me/5521989864137">Agendar pelo WhatsApp</a>
-          <a class="botao botao-claro" href="#contato">Como chegar</a>
+          <a class="botao botao-zap botao-grande" href="https://wa.me/5521989864137" data-wa-geral>
+            <svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar pelo WhatsApp</a>
+          <a class="botao botao-linha botao-grande" href="#a-climeq">Conhecer a clínica</a>
         </div>
-        <ul class="hero-pontos">
-          <li>Clínica geral e psiquiatria <strong>todos os dias</strong></li>
-          <li>Exames com <strong>resultado na hora</strong></li>
-          <li>Pagamento em cartão, Pix ou dinheiro, <strong>parcelado</strong></li>
-        </ul>
       </div>
-      <div class="hero-cartao">
-        <img class="hero-logo" src="logo-climeq.png" width="170" height="170" alt="Logo da Climeq">
-        <a class="nota-google" href="https://www.google.com/maps?cid=7264906885671596159" rel="noopener">
-          <span class="estrelas" aria-hidden="true">★★★★★</span>
-          <strong>4,9 no Google</strong>
-          <span>338 avaliações de pacientes</span>
-        </a>
-        <p class="premio">🏆 <strong>Prêmio IPP 2026</strong><br>Pesquisa Cliente Satisfeito</p>
-      </div>
+      <figure class="hero-foto">
+        <img src="img/atendimento.webp" width="680" height="300" alt="Médica em atendimento num consultório da Climeq"
+          fetchpriority="high">
+      </figure>
     </div>
-  </section>
-
-  <section class="faixa">
-    <div class="container faixa-grade">
-      <div><strong>27 anos</strong><span>de história em Teresópolis</span></div>
-      <div><strong>4,9 ★</strong><span>338 avaliações no Google</span></div>
-      <div><strong>SulAmérica</strong><span>convênio aceito</span></div>
-      <div><strong>Popular</strong><span>consultas particulares</span></div>
-    </div>
-  </section>
-
-  <section id="a-climeq" class="secao">
-    <div class="container duas-colunas">
-      <div>
-        <h2>A Climeq</h2>
-        <p class="subtitulo">Há 27 anos cuidando da saúde de Teresópolis.</p>
-        <p>A Climeq é uma <strong>clínica médica multidisciplinar em Teresópolis</strong>, sob a direção da
-          <strong>Dra. Claudia Lauand</strong>, médica de clínica geral e psiquiatria. Reunimos médicos, psicólogos,
-          nutricionistas, fisioterapeutas e terapeutas num só lugar, em frente ao Shopping Teresópolis, para que você
-          e a sua família sejam atendidos com atenção, rapidez e um valor justo.</p>
-        <p>Atendemos pelo <strong>convênio SulAmérica</strong> e com <strong>consultas particulares a preço
-          popular</strong>, e fomos reconhecidos com o <strong>Prêmio IPP 2026 – Pesquisa Cliente Satisfeito</strong>.</p>
-      </div>
-      <div class="cartao destaque">
-        <h3>Dra. Claudia Lauand</h3>
-        <p>Diretora da Climeq. Atende clínica médica e psiquiatria, com renovação de receitas e acompanhamento de
-          tratamento, presencial e on-line.</p>
-        <a class="botao botao-zap" href="https://wa.me/5521989864137?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20com%20a%20Dra.%20Claudia%20Lauand.">Agendar com a Dra. Claudia</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="especialidades" class="secao secao-clara">
     <div class="container">
-      <h2>Especialidades</h2>
-      <p class="subtitulo">Médicos e profissionais de saúde que cuidam de você e da sua família.</p>
-      <div class="grade-cartoes">
-        <article class="cartao"><span class="ic">🩺</span><h3>Clínica Médica e Clínica Geral</h3><p>Atendimento todos os dias, para adultos e para toda a família.</p></article>
-        <article class="cartao"><span class="ic">🧠</span><h3>Psiquiatria</h3><p>Acompanhamento e renovação de tratamento com psiquiatras experientes.</p></article>
-        <article class="cartao"><span class="ic">❤️</span><h3>Cardiologia</h3><p>Consultas e exames do coração, com laudo médico.</p></article>
-        <article class="cartao"><span class="ic">⚖️</span><h3>Endocrinologia</h3><p>Emagrecimento, diabetes, tireoide e reposição hormonal.</p></article>
-        <article class="cartao"><span class="ic">🧴</span><h3>Dermatologia</h3><p>Inclusive dermatologia pediátrica.</p></article>
-        <article class="cartao"><span class="ic">🧸</span><h3>Pediatria</h3><p>Cuidado com as crianças, do bebê ao adolescente.</p></article>
-        <article class="cartao"><span class="ic">👂</span><h3>Otorrinolaringologia</h3><p>Ouvido, nariz e garganta, também para crianças.</p></article>
-        <article class="cartao"><span class="ic">🫄</span><h3>Ginecologia</h3><p>Consultas, ultrassom e preventivo.</p></article>
-        <article class="cartao"><span class="ic">🧩</span><h3>Neurologia</h3><p>Consultas e exames como eletroencefalograma e mapeamento cerebral.</p></article>
-        <article class="cartao"><span class="ic">🦴</span><h3>Ortopedia</h3><p>Ossos, articulações e coluna.</p></article>
-        <article class="cartao"><span class="ic">🍽️</span><h3>Gastroenterologia</h3><p>Estômago, intestino e fígado.</p></article>
-        <article class="cartao"><span class="ic">🦵</span><h3>Angiologia</h3><p>Circulação e varizes.</p></article>
-        <article class="cartao"><span class="ic">👁️</span><h3>Oftalmologia</h3><p>Consultas de olhos.</p></article>
-        <article class="cartao"><span class="ic">🔪</span><h3>Cirurgia Geral</h3><p>Consulta e avaliação cirúrgica.</p></article>
-        <article class="cartao"><span class="ic">🥗</span><h3>Nutrição</h3><p>Nutricionistas todos os dias, com plano alimentar personalizado.</p></article>
-        <article class="cartao"><span class="ic">💬</span><h3>Psicologia</h3><p>Diversas abordagens (TCC, Humanista, Junguiana, Psicanálise), presencial e on-line.</p></article>
-        <article class="cartao"><span class="ic">🗣️</span><h3>Fonoaudiologia e Projeto TEA</h3><p>Fonoaudiologia, neuropsicologia, terapia ocupacional e psicomotricidade.</p></article>
-        <article class="cartao"><span class="ic">🏃</span><h3>Fisioterapia e RPG</h3><p>Reabilitação, postura e dor.</p></article>
-        <article class="cartao"><span class="ic">🧘</span><h3>Pilates</h3><p>Fortalecimento e qualidade de vida.</p></article>
-        <article class="cartao"><span class="ic">📍</span><h3>Acupuntura e Auriculoterapia</h3><p>Tratamentos complementares.</p></article>
-        <article class="cartao"><span class="ic">💆</span><h3>Massoterapia</h3><p>Massagem e drenagem.</p></article>
+      <ul class="credenciais" aria-label="Por que confiar na Climeq">
+        <li><strong>27 anos</strong><span>de história</span></li>
+        <li>
+          <a href="https://www.google.com/maps?cid=7264906885671596159" rel="noopener" target="_blank">
+            <strong><span class="estrelas" aria-hidden="true"><svg class="ic"><use href="icones.svg#i-star"/></svg></span>4,9 no Google</strong>
+            <span>338 avaliações</span></a>
+        </li>
+        <li><strong>SulAmérica</strong><span>convênio aceito</span></li>
+        <li><strong>+20</strong><span>especialidades</span></li>
+        <li><strong>Prêmio IPP 2026</strong><span>Cliente Satisfeito</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao sobre" id="a-climeq" aria-labelledby="sobre-titulo">
+    <div class="container sobre-grade">
+      <div class="sobre-fotos revelar">
+        <img class="sobre-f1" src="img/consultorio.webp" width="680" height="382" loading="lazy"
+          alt="Consultório médico da Climeq, com mesa e maca">
+        <img class="sobre-f2" src="img/fisioterapia.webp" width="680" height="382" loading="lazy"
+          alt="Sala de fisioterapia da Climeq, com espaldar e materiais de exercício">
+        <img class="sobre-f3" src="img/sala-tea.webp" width="680" height="382" loading="lazy"
+          alt="Sala de atendimento infantil da Climeq, com brinquedos e poltrona">
+      </div>
+      <div class="sobre-texto revelar">
+        <h2 id="sobre-titulo">Uma clínica que Teresópolis conhece há 27 anos.</h2>
+        <p>A Climeq reúne médicos, psicólogos, nutricionistas, fisioterapeutas e outros profissionais de saúde num só
+          lugar, em frente ao Shopping Teresópolis. Assim, você e a sua família são atendidos com atenção, perto de casa
+          e com um valor justo.</p>
+        <p>Atendemos pelo convênio SulAmérica e com consultas particulares a preço popular.</p>
+        <aside class="direcao" aria-label="Direção da clínica">
+          <svg class="ic direcao-ic" aria-hidden="true"><use href="icones.svg#i-stethoscope"/></svg>
+          <div>
+            <p class="direcao-cargo">Direção</p>
+            <p class="direcao-nome">Dra. Claudia Lauand</p>
+            <p class="direcao-texto">Atende clínica médica e psiquiatria, com renovação de receitas e acompanhamento de
+              tratamento, presencial e on-line.</p>
+            <a class="link-seta" href="https://wa.me/5521989864137" data-wa-texto="Olá! Acessei o site da Climeq e gostaria de agendar uma consulta com a Dra. Claudia Lauand. Poderiam me ajudar com os horários disponíveis?">
+              Agendar com a Dra. Claudia<svg class="ic" aria-hidden="true"><use href="icones.svg#i-arrow-right"/></svg></a>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section id="exames" class="secao">
-    <div class="container duas-colunas">
-      <div>
-        <h2>Exames</h2>
-        <p class="subtitulo">Realizados por especialistas, com laudo médico. Em muitos deles, o resultado sai na hora.</p>
-        <ul class="lista-exames">
-          <li>Eletrocardiograma (ECG)</li>
-          <li>Ecocardiograma e Doppler do coração</li>
-          <li>Doppler das carótidas</li>
-          <li>Holter 24 horas</li>
-          <li>MAPA 24 horas</li>
-          <li>Eletroencefalograma (EEG)</li>
-          <li>Mapeamento cerebral</li>
-          <li>Ultrassonografias</li>
-          <li>Raio X</li>
-          <li>Preventivo</li>
-          <li>Exames laboratoriais (coleta)</li>
-        </ul>
+  <section class="secao especialidades" id="especialidades" aria-labelledby="esp-titulo">
+    <div class="container">
+      <div class="esp-cabeca">
+        <h2 id="esp-titulo">Especialidades</h2>
+        <p class="secao-sub">Escolha a especialidade e fale direto com a recepção pelo WhatsApp. A mensagem já vai
+          pronta.</p>
       </div>
-      <div class="cartao destaque">
-        <h3>Como marcar um exame</h3>
-        <p>Envie o pedido médico pelo WhatsApp e informe se é particular ou SulAmérica. Nossa equipe confirma o dia, o
-          preparo e o valor.</p>
-        <a class="botao botao-zap" href="https://wa.me/5521989864137">Enviar pedido pelo WhatsApp</a>
+
+      <div class="esp-ferramentas">
+        <div class="busca">
+          <label for="busca-esp">Procurar especialidade</label>
+          <div class="busca-campo">
+            <svg class="ic" aria-hidden="true"><use href="icones.svg#i-search"/></svg>
+            <input id="busca-esp" type="search" placeholder="Ex.: coração, tireoide, pilates" autocomplete="off"
+              aria-describedby="esp-contagem">
+          </div>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar por tipo">
+          <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" class="filtro" data-filtro="medica" aria-pressed="false">Especialidades médicas</button>
+          <button type="button" class="filtro" data-filtro="terapia" aria-pressed="false">Saúde e terapias</button>
+        </div>
+      </div>
+      <p class="esp-contagem" id="esp-contagem" aria-live="polite">21 especialidades</p>
+
+      <ul class="esp-lista" id="esp-lista">
+        <li class="esp" data-cat="medica" data-busca="clinico geral adulto familia check-up">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-stethoscope"/></svg>
+          <h3>Clínica Médica e Clínica Geral</h3>
+          <p>Para adultos e toda a família, com acompanhamento de rotina.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Clínica Médica"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="psiquiatra ansiedade depressao receita saude mental">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-brain"/></svg>
+          <h3>Psiquiatria</h3>
+          <p>Acompanhamento e renovação de tratamento, presencial e on-line.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Psiquiatria"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="cardiologista coracao pressao">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-heart-pulse"/></svg>
+          <h3>Cardiologia</h3>
+          <p>Consultas e exames do coração, com laudo médico.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Cardiologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="endocrinologista diabetes tireoide hormonio emagrecimento">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-droplet"/></svg>
+          <h3>Endocrinologia</h3>
+          <p>Diabetes, tireoide, emagrecimento e saúde hormonal.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Endocrinologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="dermatologista pele crianca infantil">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-scan-face"/></svg>
+          <h3>Dermatologia</h3>
+          <p>Cuidados com a pele, inclusive dermatologia pediátrica.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Dermatologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="pediatra crianca bebe adolescente infantil">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-baby"/></svg>
+          <h3>Pediatria</h3>
+          <p>Cuidado com as crianças, do bebê ao adolescente.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Pediatria"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="otorrino ouvido nariz garganta crianca">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-ear"/></svg>
+          <h3>Otorrinolaringologia</h3>
+          <p>Ouvido, nariz e garganta, também para crianças.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Otorrinolaringologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="ginecologista mulher preventivo ultrassom">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-venus"/></svg>
+          <h3>Ginecologia</h3>
+          <p>Consultas, ultrassom e preventivo.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Ginecologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="neurologista cabeca enxaqueca eeg mapeamento cerebral">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-brain-circuit"/></svg>
+          <h3>Neurologia</h3>
+          <p>Consultas e exames como eletroencefalograma e mapeamento cerebral.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Neurologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="ortopedista osso coluna joelho articulacao">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-bone"/></svg>
+          <h3>Ortopedia</h3>
+          <p>Ossos, articulações e coluna.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Ortopedia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="gastro estomago intestino figado digestao">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-utensils"/></svg>
+          <h3>Gastroenterologia</h3>
+          <p>Estômago, intestino e fígado.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Gastroenterologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="angiologista varizes circulacao vascular">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-droplets"/></svg>
+          <h3>Angiologia</h3>
+          <p>Circulação e varizes.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Angiologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="oftalmologista olhos visao oculos">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-eye"/></svg>
+          <h3>Oftalmologia</h3>
+          <p>Consultas de olhos.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Oftalmologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="medica" data-busca="cirurgiao cirurgia avaliacao cirurgica">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-scissors"/></svg>
+          <h3>Cirurgia Geral</h3>
+          <p>Consulta e avaliação cirúrgica.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Cirurgia Geral"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="terapia" data-busca="nutricionista dieta alimentacao emagrecimento">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-salad"/></svg>
+          <h3>Nutrição</h3>
+          <p>Plano alimentar personalizado, para cada fase da vida.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Nutrição"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="terapia" data-busca="psicologo terapia tcc psicanalise junguiana humanista online saude mental">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-message-circle-heart"/></svg>
+          <h3>Psicologia</h3>
+          <p>Diversas abordagens (TCC, Humanista, Junguiana, Psicanálise), presencial e on-line.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Psicologia"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar consulta</a>
+        </li>
+        <li class="esp" data-cat="terapia" data-busca="fono fala autismo tea neuropsicologia terapia ocupacional psicomotricidade crianca">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-puzzle"/></svg>
+          <h3>Fonoaudiologia e Projeto TEA</h3>
+          <p>Fonoaudiologia, neuropsicologia, terapia ocupacional e psicomotricidade.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Fonoaudiologia e Projeto TEA" data-wa-tipo="atendimento"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar atendimento</a>
+        </li>
+        <li class="esp" data-cat="terapia" data-busca="fisioterapeuta rpg postura dor coluna reabilitacao">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-person-standing"/></svg>
+          <h3>Fisioterapia e RPG</h3>
+          <p>Reabilitação, postura e alívio da dor.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Fisioterapia e RPG" data-wa-tipo="atendimento"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar atendimento</a>
+        </li>
+        <li class="esp" data-cat="terapia" data-busca="pilates exercicio fortalecimento">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-dumbbell"/></svg>
+          <h3>Pilates</h3>
+          <p>Fortalecimento e qualidade de vida.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Pilates" data-wa-tipo="atendimento"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar atendimento</a>
+        </li>
+        <li class="esp" data-cat="terapia" data-busca="acupuntura auriculoterapia agulhas complementar">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-sparkles"/></svg>
+          <h3>Acupuntura e Auriculoterapia</h3>
+          <p>Tratamentos complementares.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Acupuntura e Auriculoterapia" data-wa-tipo="atendimento"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar atendimento</a>
+        </li>
+        <li class="esp" data-cat="terapia" data-busca="massagem massoterapia drenagem relaxamento">
+          <svg class="ic esp-ic" aria-hidden="true"><use href="icones.svg#i-hand-heart"/></svg>
+          <h3>Massoterapia</h3>
+          <p>Massagem e drenagem.</p>
+          <a class="esp-botao" href="https://wa.me/5521989864137" data-wa-esp="Massoterapia" data-wa-tipo="atendimento"><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar atendimento</a>
+        </li>
+      </ul>
+
+      <div class="esp-vazio" id="esp-vazio" hidden>
+        <svg class="ic" aria-hidden="true"><use href="icones.svg#i-search"/></svg>
+        <p><strong>Não encontramos essa especialidade na lista.</strong><br>
+          Pergunte à recepção: ela diz se atendemos e indica o profissional certo.</p>
+        <a class="botao botao-zap" href="https://wa.me/5521989864137" id="esp-vazio-zap" data-wa-geral>
+          <svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Perguntar pelo WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <section id="convenio" class="secao secao-clara">
-    <div class="container"><h2>Convênio e pagamento</h2>
-      <p class="subtitulo">Atendimento pelo SulAmérica e consultas particulares com valores acessíveis.</p></div>
-    <div class="container tres-colunas">
-      <article class="cartao">
-        <span class="ic">🤝</span>
-        <h3>Convênio SulAmérica</h3>
-        <p>Atendemos pelo convênio SulAmérica nas consultas médicas e nas terapias, conforme as regras do plano.</p>
-      </article>
-      <article class="cartao">
-        <span class="ic">💚</span>
-        <h3>Particular a preço popular</h3>
-        <p>Consultas particulares com valores acessíveis. Para outros planos de saúde, emitimos nota fiscal para você
-          pedir o reembolso ao seu convênio.</p>
-      </article>
-      <article class="cartao">
-        <span class="ic">💳</span>
-        <h3>Formas de pagamento</h3>
-        <p>Cartão de débito e crédito, Pix e dinheiro. Parcelamos sem juros, caso lhe auxilie.</p>
-      </article>
+  <section class="secao exames" id="exames" aria-labelledby="exames-titulo">
+    <div class="container exames-grade">
+      <div class="exames-painel revelar">
+        <h2 id="exames-titulo">Exames</h2>
+        <p>Realizados por especialistas, com laudo médico. Em muitos deles, o resultado sai na hora.</p>
+        <ol class="passos">
+          <li><span>1</span>Envie o pedido médico pelo WhatsApp.</li>
+          <li><span>2</span>Diga se é particular ou SulAmérica.</li>
+          <li><span>3</span>A recepção confirma o dia, o preparo e o valor.</li>
+        </ol>
+        <a class="botao botao-claro" href="https://wa.me/5521989864137" data-wa-texto="Olá! Acessei o site da Climeq e gostaria de enviar um pedido médico para marcar um exame.">
+          <svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Enviar pedido de exame</a>
+      </div>
+
+      <div class="exames-grupos">
+        <div class="grupo revelar">
+          <h3>Coração e circulação</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-activity"/></svg><span>Eletrocardiograma (ECG)</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Eletrocardiograma (ECG)" aria-label="Pedir informações sobre Eletrocardiograma pelo WhatsApp">Informações</a></li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-heart-pulse"/></svg><span>Ecocardiograma e Doppler do coração</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Ecocardiograma e Doppler do coração" aria-label="Pedir informações sobre Ecocardiograma e Doppler do coração pelo WhatsApp">Informações</a></li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-audio-waveform"/></svg><span>Doppler das carótidas</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Doppler das carótidas" aria-label="Pedir informações sobre Doppler das carótidas pelo WhatsApp">Informações</a></li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-timer"/></svg><span>Holter 24 horas</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Holter 24 horas" aria-label="Pedir informações sobre Holter 24 horas pelo WhatsApp">Informações</a></li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-clock"/></svg><span>MAPA 24 horas</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="MAPA 24 horas" aria-label="Pedir informações sobre MAPA 24 horas pelo WhatsApp">Informações</a></li>
+          </ul>
+        </div>
+        <div class="grupo revelar">
+          <h3>Neurológicos</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-brain-circuit"/></svg><span>Eletroencefalograma (EEG)</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Eletroencefalograma (EEG)" aria-label="Pedir informações sobre Eletroencefalograma pelo WhatsApp">Informações</a></li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-brain"/></svg><span>Mapeamento cerebral</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Mapeamento cerebral" aria-label="Pedir informações sobre Mapeamento cerebral pelo WhatsApp">Informações</a></li>
+          </ul>
+        </div>
+        <div class="grupo revelar">
+          <h3>Imagem</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-scan-line"/></svg><span>Ultrassonografias</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Ultrassonografia" aria-label="Pedir informações sobre Ultrassonografias pelo WhatsApp">Informações</a></li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-bone"/></svg><span>Raio X</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Raio X" aria-label="Pedir informações sobre Raio X pelo WhatsApp">Informações</a></li>
+          </ul>
+        </div>
+        <div class="grupo revelar">
+          <h3>Outros exames</h3>
+          <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-shield-check"/></svg><span>Preventivo</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Preventivo" aria-label="Pedir informações sobre Preventivo pelo WhatsApp">Informações</a></li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-test-tube"/></svg><span>Exames laboratoriais (coleta)</span>
+              <a href="https://wa.me/5521989864137" data-wa-exame="Exames laboratoriais (coleta)" aria-label="Pedir informações sobre Exames laboratoriais pelo WhatsApp">Informações</a></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="contato" class="secao">
-    <div class="container duas-colunas">
-      <div>
-        <h2>Contato e localização</h2>
-        <ul class="contatos">
-          <li><span class="ic">📍</span><span><strong>Avenida Delfim Moreira, 598 – 1º andar</strong><br>Várzea, Teresópolis – RJ, 25953-235<br>Em frente ao Shopping Teresópolis · <a href="https://www.google.com/maps?cid=7264906885671596159" rel="noopener">abrir no Google Maps</a></span></li>
-          <li><span class="ic">💬</span><span><strong>WhatsApp:</strong> <a href="https://wa.me/5521989864137">(21) 98986-4137</a></span></li>
-          <li><span class="ic">📞</span><span><strong>Telefone:</strong> <a href="tel:+552127421431">(21) 2742-1431</a></span></li>
-          <li><span class="ic">🕗</span><span><strong>Recepção:</strong> segunda a sexta, das 8h às 21h<br><small>A agenda de cada especialidade varia: consulte pelo WhatsApp.</small></span></li>
-          <li><span class="ic">📸</span><span><strong>Instagram:</strong> <a href="https://www.instagram.com/clinicaclimeq/" rel="noopener">@clinicaclimeq</a></span></li>
-        </ul>
-        <a class="botao botao-zap" href="https://wa.me/5521989864137">Falar com a Climeq</a>
+  <section class="secao convenio" id="convenio" aria-labelledby="conv-titulo">
+    <div class="container">
+      <h2 id="conv-titulo" class="revelar">Convênio e pagamento</h2>
+      <div class="conv-grade">
+        <article class="conv-sula revelar">
+          <img src="img/sulamerica.svg" width="500" height="128" alt="SulAmérica" class="sula-logo" loading="lazy">
+          <h3>Atendemos pelo convênio SulAmérica</h3>
+          <p>Nas consultas médicas e nas terapias, conforme as regras do plano. Tenha em mãos a carteirinha e o token
+            do aplicativo.</p>
+          <a class="link-seta" href="https://wa.me/5521989864137" data-wa-texto="Olá! Acessei o site da Climeq e tenho o convênio SulAmérica. Gostaria de informações para agendar.">
+            Agendar pela SulAmérica<svg class="ic" aria-hidden="true"><use href="icones.svg#i-arrow-right"/></svg></a>
+        </article>
+        <article class="conv-particular revelar">
+          <h3>Consultas particulares a preço popular.</h3>
+          <p>Valores acessíveis, sem abrir mão da qualidade. Se tem outro plano de saúde, emitimos nota fiscal para
+            você pedir o reembolso ao seu convênio.</p>
+        </article>
+        <article class="conv-pagamento revelar">
+          <h3>Formas de pagamento</h3>
+          <ul class="pagamentos">
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-credit-card"/></svg>Cartão de débito</li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-credit-card"/></svg>Cartão de crédito</li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-qr-code"/></svg>Pix</li>
+            <li><svg class="ic" aria-hidden="true"><use href="icones.svg#i-banknote"/></svg>Dinheiro</li>
+          </ul>
+          <p class="nota">Parcelamos sem juros, conforme as condições da clínica.</p>
+        </article>
       </div>
-      <div class="mapa">
+    </div>
+  </section>
+
+  <section class="secao diferenciais" aria-labelledby="dif-titulo">
+    <div class="container">
+      <h2 id="dif-titulo" class="revelar">Por que escolher a Climeq</h2>
+      <div class="bento">
+        <div class="bento-item bento-destaque revelar">
+          <p class="bento-numero">27 anos</p>
+          <p>de história cuidando da saúde de Teresópolis.</p>
+        </div>
+        <figure class="bento-item bento-foto bento-foto-a revelar">
+          <img src="img/espaco-infantil.webp" width="680" height="382" loading="lazy"
+            alt="Espaço infantil da Climeq, com estantes de brinquedos e mesinha">
+        </figure>
+        <div class="bento-item revelar">
+          <svg class="ic" aria-hidden="true"><use href="icones.svg#i-users"/></svg>
+          <h3>Atendimento multidisciplinar</h3>
+          <p>Mais de 20 especialidades e terapias, para cuidar de você por inteiro.</p>
+        </div>
+        <div class="bento-item revelar">
+          <svg class="ic" aria-hidden="true"><use href="icones.svg#i-heart-handshake"/></svg>
+          <h3>Preço acessível</h3>
+          <p>Consultas particulares a preço popular, e convênio SulAmérica.</p>
+        </div>
+        <div class="bento-item revelar">
+          <svg class="ic" aria-hidden="true"><use href="icones.svg#i-video"/></svg>
+          <h3>Presencial e on-line</h3>
+          <p>Algumas especialidades também atendem on-line, quando disponível.</p>
+        </div>
+        <div class="bento-item bento-local revelar">
+          <svg class="ic" aria-hidden="true"><use href="icones.svg#i-map-pin"/></svg>
+          <h3>No centro da cidade</h3>
+          <p>Em frente ao Shopping Teresópolis, fácil de chegar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="avaliacoes" aria-labelledby="aval-titulo">
+    <div class="container aval-grade revelar">
+      <div class="aval-nota">
+        <p class="aval-numero" aria-hidden="true">4,9</p>
+        <div>
+          <p class="aval-estrelas" aria-hidden="true">
+            <svg class="ic"><use href="icones.svg#i-star"/></svg><svg class="ic"><use href="icones.svg#i-star"/></svg><svg class="ic"><use href="icones.svg#i-star"/></svg><svg class="ic"><use href="icones.svg#i-star"/></svg><svg class="ic"><use href="icones.svg#i-star"/></svg>
+          </p>
+          <h2 id="aval-titulo">Nota 4,9 no Google, em 338 avaliações de pacientes.</h2>
+        </div>
+      </div>
+      <div class="aval-lado">
+        <div class="premio">
+          <svg class="ic" aria-hidden="true"><use href="icones.svg#i-trophy"/></svg>
+          <p><strong>Prêmio IPP 2026</strong><br>Pesquisa Cliente Satisfeito</p>
+        </div>
+        <a class="botao botao-claro" href="https://www.google.com/maps?cid=7264906885671596159" rel="noopener" target="_blank">
+          Ler as avaliações no Google<svg class="ic" aria-hidden="true"><use href="icones.svg#i-arrow-up-right"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+    <div class="container contato-grade">
+      <div class="contato-info revelar">
+        <h2 id="contato-titulo">Contato e localização</h2>
+        <dl class="contatos">
+          <div>
+            <dt><svg class="ic" aria-hidden="true"><use href="icones.svg#i-map-pin"/></svg>Endereço</dt>
+            <dd>Avenida Delfim Moreira, 598, 1º andar<br>Várzea, Teresópolis, RJ, 25953-235<br>
+              <span class="ref">Em frente ao Shopping Teresópolis</span></dd>
+          </div>
+          <div>
+            <dt><svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>WhatsApp</dt>
+            <dd><a href="https://wa.me/5521989864137" data-wa-geral>(21) 98986-4137</a></dd>
+          </div>
+          <div>
+            <dt><svg class="ic" aria-hidden="true"><use href="icones.svg#i-phone"/></svg>Telefone</dt>
+            <dd><a href="tel:+552127421431">(21) 2742-1431</a></dd>
+          </div>
+          <div>
+            <dt><svg class="ic" aria-hidden="true"><use href="icones.svg#i-clock"/></svg>Recepção</dt>
+            <dd>Segunda a sexta, das 8h às 21h<br><span class="ref">A agenda de cada especialidade varia: consulte pelo WhatsApp.</span></dd>
+          </div>
+          <div>
+            <dt><svg class="ic" aria-hidden="true"><use href="icones.svg#i-arrow-up-right"/></svg>Instagram</dt>
+            <dd><a href="https://www.instagram.com/clinicaclimeq/" rel="noopener" target="_blank">@clinicaclimeq</a></dd>
+          </div>
+        </dl>
+        <div class="contato-botoes">
+          <a class="botao botao-zap" href="https://wa.me/5521989864137" data-wa-geral>
+            <svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg>Agendar pelo WhatsApp</a>
+          <a class="botao botao-linha" href="https://www.google.com/maps/dir/?api=1&amp;destination=Climeq%2C%20Avenida%20Delfim%20Moreira%2C%20598%2C%20Teres%C3%B3polis%20-%20RJ" rel="noopener" target="_blank">
+            <svg class="ic" aria-hidden="true"><use href="icones.svg#i-navigation"/></svg>Traçar rota</a>
+          <a class="botao botao-linha" href="tel:+552127421431">
+            <svg class="ic" aria-hidden="true"><use href="icones.svg#i-phone"/></svg>Ligar</a>
+        </div>
+      </div>
+      <div class="mapa revelar">
         <iframe title="Mapa: Climeq, Avenida Delfim Moreira, 598, Teresópolis"
-          src="https://www.google.com/maps?q=Av.+Delfim+Moreira,+598,+V%C3%A1rzea,+Teres%C3%B3polis+-+RJ,+25953-235&output=embed"
+          src="https://www.google.com/maps?q=Av.+Delfim+Moreira,+598,+V%C3%A1rzea,+Teres%C3%B3polis+-+RJ,+25953-235&amp;output=embed"
           loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
@@ -239,21 +524,36 @@
 
 <footer class="rodape">
   <div class="container rodape-grade">
-    <div>
-      <img class="rodape-logo" src="logo-climeq.png" width="52" height="52" alt="">
-      <p><strong>Climeq – Clínica Médica Multidisciplinar</strong><br>
-        Razão social: Clínica Médica Equipe Multidisciplinar Ltda · CNPJ 31.901.260/0001-61<br>
-        Direção: Dra. Claudia Lauand<br>
-        Avenida Delfim Moreira, 598 – 1º andar, Várzea, Teresópolis – RJ, 25953-235</p>
+    <div class="rodape-marca">
+      <img src="logo-climeq.png" width="56" height="56" alt="" loading="lazy">
+      <div>
+        <p class="rodape-nome">Climeq – Clínica Médica Multidisciplinar</p>
+        <p>Razão social: Clínica Médica Equipe Multidisciplinar Ltda<br>CNPJ 31.901.260/0001-61<br>
+          Direção: Dra. Claudia Lauand</p>
+      </div>
     </div>
-    <div class="rodape-links">
-      <a href="privacidade.html">Política de Privacidade</a>
-      <a href="https://wa.me/5521989864137">WhatsApp</a>
-      <a href="tel:+552127421431">(21) 2742-1431</a>
-      <a href="https://www.instagram.com/clinicaclimeq/" rel="noopener">Instagram</a>
+    <div>
+      <p class="rodape-titulo">Endereço</p>
+      <p>Avenida Delfim Moreira, 598, 1º andar<br>Várzea, Teresópolis, RJ<br>CEP 25953-235</p>
+    </div>
+    <div>
+      <p class="rodape-titulo">Contato</p>
+      <ul class="rodape-links">
+        <li><a href="https://wa.me/5521989864137" data-wa-geral>WhatsApp (21) 98986-4137</a></li>
+        <li><a href="tel:+552127421431">Telefone (21) 2742-1431</a></li>
+        <li><a href="https://www.instagram.com/clinicaclimeq/" rel="noopener" target="_blank">Instagram @clinicaclimeq</a></li>
+        <li><a href="privacidade.html">Política de Privacidade</a></li>
+      </ul>
     </div>
   </div>
-  <div class="container"><p class="rodape-nota">Em caso de emergência, procure o pronto-socorro mais próximo ou ligue 192 (SAMU).</p></div>
+  <div class="container rodape-base">
+    <p>Em caso de emergência, procure o pronto-socorro mais próximo ou ligue 192 (SAMU).</p>
+  </div>
 </footer>
+
+<a class="zap-flutuante" id="zap-flutuante" href="https://wa.me/5521989864137" data-wa-geral aria-label="Agendar pelo WhatsApp">
+  <svg class="ic" aria-hidden="true"><use href="icones.svg#i-message-circle"/></svg><span>WhatsApp</span></a>
+
+<script src="site.js" defer></script>
 </body>
 </html>
