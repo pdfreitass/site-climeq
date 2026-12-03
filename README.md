@@ -45,3 +45,4 @@ buscar a versão nova; já não é preciso trocar `?v=...` à mão.
 - 29/11/2026: veio da pasta `site/` do repositório `Automacao_climeq`; primeiro redesenho em HTML estático.
   A cópia do site de antes ficou em `/var/www/climeq-site.antes-20261129`.
 - 02/12/2026: refeito em Astro + React + shadcn/ui (mesmos textos, links e SEO; sem a marca d'água no fundo).
+  Publicado no mesmo dia; a cópia do site anterior ficou em `/var/www/climeq-site.antes-20261202`.

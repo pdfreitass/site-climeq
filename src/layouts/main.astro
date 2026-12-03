@@ -57,7 +57,7 @@ const itens = [
             <small class="truncate text-xs text-muted-foreground">Clínica Médica Multidisciplinar</small>
           </span>
         </a>
-        <nav aria-label="Seções do site" class="ml-auto hidden items-center gap-1 lg:flex">
+        <nav aria-label="Seções do site" class="ml-auto hidden items-center gap-1 xl:flex">
           {
             itens.map((i) => (
               <a
@@ -69,12 +69,12 @@ const itens = [
             ))
           }
         </nav>
-        <a class={botao({ size: "lg", className: "ml-auto hidden h-10 px-4 sm:inline-flex lg:ml-2" })} data-slot="button" href={linkWhatsApp()} target="_blank" rel="noopener">
+        <a class={botao({ size: "lg", className: "ml-auto hidden h-10 px-4 sm:inline-flex xl:ml-2" })} data-slot="button" href={linkWhatsApp()} target="_blank" rel="noopener">
             <WhatsAppIcon data-icon="inline-start" />
             Agendar pelo WhatsApp
           </a>
-        <div class="ml-auto sm:ml-0 lg:hidden">
-          <MenuCelular client:media="(max-width: 1023px)" itens={itens} />
+        <div class="ml-auto sm:ml-0 xl:hidden">
+          <MenuCelular client:media="(max-width: 1279px)" itens={itens} />
         </div>
       </div>
     </header>

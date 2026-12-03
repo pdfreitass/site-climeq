@@ -14,7 +14,7 @@ export default function MenuCelular({ itens }: { itens: ItemMenu[] }) {
   const [aberto, setAberto] = React.useState(false)
 
   React.useEffect(() => {
-    const largo = window.matchMedia("(min-width: 1024px)")
+    const largo = window.matchMedia("(min-width: 1280px)")
     const fechar = (m: MediaQueryListEvent) => m.matches && setAberto(false)
     largo.addEventListener("change", fechar)
     return () => largo.removeEventListener("change", fechar)
@@ -23,7 +23,7 @@ export default function MenuCelular({ itens }: { itens: ItemMenu[] }) {
   return (
     <Sheet open={aberto} onOpenChange={setAberto}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon-lg" aria-label="Abrir menu" className="lg:hidden">
+        <Button variant="ghost" size="icon-lg" aria-label="Abrir menu" className="xl:hidden">
           <MenuIcon />
         </Button>
       </SheetTrigger>
