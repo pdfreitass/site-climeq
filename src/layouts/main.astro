@@ -1,0 +1,128 @@
+---
+import "@/styles/global.css"
+import { botao } from "@/components/ui/button"
+import { WhatsAppIcon } from "@/components/icones"
+import MenuCelular from "@/components/MenuCelular"
+import {
+  INSTAGRAM,
+  linkWhatsApp,
+  TELEFONE,
+  TELEFONE_VISIVEL,
+  WHATSAPP_VISIVEL,
+} from "@/lib/climeq"
+
+interface Props {
+  titulo: string
+  descricao: string
+  canonico: string
+  /** Na página inicial os links do menu são âncoras; nas outras voltam ao início. */
+  inicio?: boolean
+}
+
+const { titulo, descricao, canonico, inicio = false } = Astro.props
+const base = inicio ? "" : "/"
+const itens = [
+  { href: `${base}#a-climeq`, rotulo: "A Climeq" },
+  { href: `${base}#especialidades`, rotulo: "Especialidades" },
+  { href: `${base}#projeto-ipe`, rotulo: "Projeto Ipê" },
+  { href: `${base}#exames`, rotulo: "Exames" },
+  { href: `${base}#convenio`, rotulo: "Convênio" },
+  { href: `${base}#contato`, rotulo: "Contato" },
+]
+---
+
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#0d2b1a" />
+    <link rel="canonical" href={canonico} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <slot name="head" />
+  </head>
+  <body class="min-h-svh antialiased">
+    <a class="pular rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground" href="#conteudo"
+      >Pular para o conteúdo</a
+    >
+
+    <header id="topo" class="topo sticky top-0 z-30 bg-background/95 transition-shadow duration-300 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-md">
+      <div class="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
+        <a href={inicio ? "#inicio" : "/"} class="flex min-w-0 items-center gap-3" aria-label="Climeq, início">
+          <img src="/img/logo-climeq-128.webp" width="44" height="44" alt="" class="size-11 shrink-0" />
+          <span class="flex min-w-0 flex-col leading-tight">
+            <strong class="font-heading text-xl font-semibold tracking-tight">Climeq</strong>
+            <small class="truncate text-xs text-muted-foreground">Clínica Médica Multidisciplinar</small>
+          </span>
+        </a>
+        <nav aria-label="Seções do site" class="ml-auto hidden items-center gap-1 lg:flex">
+          {
+            itens.map((i) => (
+              <a
+                href={i.href}
+                class="rounded-lg px-3 py-2 text-[0.95rem] font-medium text-foreground/75 transition-colors hover:bg-muted hover:text-foreground"
+              >
+                {i.rotulo}
+              </a>
+            ))
+          }
+        </nav>
+        <a class={botao({ size: "lg", className: "ml-auto hidden h-10 px-4 sm:inline-flex lg:ml-2" })} data-slot="button" href={linkWhatsApp()} target="_blank" rel="noopener">
+            <WhatsAppIcon data-icon="inline-start" />
+            Agendar pelo WhatsApp
+          </a>
+        <div class="ml-auto sm:ml-0 lg:hidden">
+          <MenuCelular client:media="(max-width: 1023px)" itens={itens} />
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="bg-mata text-mata-texto">
+      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+        <div class="flex gap-4">
+          <img src="/img/logo-climeq-128.webp" width="56" height="56" alt="" loading="lazy" class="size-14 shrink-0 rounded-xl bg-white p-1" />
+          <div class="flex flex-col gap-1 text-sm">
+            <p class="font-heading text-lg font-semibold text-white">Climeq – Clínica Médica Multidisciplinar</p>
+            <p>Razão social: Clínica Médica Equipe Multidisciplinar Ltda</p>
+            <p>CNPJ 31.901.260/0001-61</p>
+            <p>Direção: Dra. Claudia Lauand</p>
+          </div>
+        </div>
+        <div class="flex flex-col gap-2 text-sm">
+          <p class="font-semibold text-white">Endereço</p>
+          <p>Avenida Delfim Moreira, 598, 1º andar<br />Várzea, Teresópolis, RJ<br />CEP 25953-235</p>
+        </div>
+        <div class="flex flex-col gap-2 text-sm">
+          <p class="font-semibold text-white">Contato</p>
+          <ul class="flex flex-col gap-1.5">
+            <li><a class="underline-offset-4 hover:text-white hover:underline" href={linkWhatsApp()} target="_blank" rel="noopener">WhatsApp {WHATSAPP_VISIVEL}</a></li>
+            <li><a class="underline-offset-4 hover:text-white hover:underline" href={`tel:${TELEFONE}`}>Telefone {TELEFONE_VISIVEL}</a></li>
+            <li><a class="underline-offset-4 hover:text-white hover:underline" href={INSTAGRAM} target="_blank" rel="noopener">Instagram @clinicaclimeq</a></li>
+            <li><a class="underline-offset-4 hover:text-white hover:underline" href="/privacidade.html">Política de Privacidade</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-white/10">
+        <p class="mx-auto max-w-7xl px-4 py-5 text-sm sm:px-6 lg:px-8">
+          Em caso de emergência, procure o pronto-socorro mais próximo ou ligue 192 (SAMU).
+        </p>
+      </div>
+    </footer>
+
+    <slot name="fim" />
+
+    <script>
+      // Linha por baixo do cabeçalho depois de rolar.
+      const topo = document.getElementById("topo")
+      const marcar = () => topo?.setAttribute("data-rolou", String(window.scrollY > 8))
+      marcar()
+      window.addEventListener("scroll", marcar, { passive: true })
+    </script>
+  </body>
+</html>

@@ -2,31 +2,46 @@
 
 Site institucional da Climeq (Teresópolis), publicado em https://clinicaclimeq.com.br.
 
-Site estático: `index.html`, `privacidade.html`, `estilo.css`, imagens e a fonte Inter (`LICENSE-Inter.txt`).
+## Estrutura (redesenho de 02/12/2026: Astro + React + shadcn/ui)
+- `src/pages/index.astro`: página única com as secções (início, A Climeq, especialidades, Projeto Ipê, exames,
+  convênio, porque escolher, avaliações, contato). `src/pages/privacidade.astro` gera `privacidade.html`
+  (mesmo endereço de antes).
+- `src/layouts/main.astro`: cabeçalho, rodapé e as metas comuns.
+- `src/lib/climeq.ts`: **todos os dados e textos** (telefones, links, mensagens prontas do WhatsApp, as 21
+  especialidades, os exames, o horário da recepção). Para mudar um texto ou acrescentar uma especialidade, é aqui.
+- `src/components/`: as partes interativas (ilhas React): busca das especialidades, galeria do topo, exames por
+  grupo, estado da recepção, contadores, menu do celular e botão flutuante do WhatsApp. `src/components/ui/` são os
+  componentes shadcn/ui (botão, cartão, abas, etc.).
+- `src/styles/global.css`: cores da marca (verde-mata `#0d2b1a`, verde da cruz `#1c7c34`, amarelo do ipê só nas
+  estrelas e no Projeto Ipê) e as fontes (Inter no texto, Bricolage Grotesque nos títulos, ambas OFL).
+- `public/`: imagens, ícones, `robots.txt` e `sitemap.xml`, copiados tal e qual.
 
-## Origem
-Veio da pasta `site/` do repositório `Automacao_climeq` (29/11/2026), para ser refeito aqui.
+Sem JavaScript o site continua a funcionar: todos os links de WhatsApp já saem com a mensagem pronta no HTML.
 
-## Publicação
-O servidor (Hostinger, `ssh climeq`) serve o site pelo Caddy, ao lado do painel em
-`painel.clinicaclimeq.com.br`. Nunca correr `instalar-servidor.sh` do outro repositório:
-reescreve o Caddyfile e tira o site do ar.
+## Trabalhar no PC
+    npm install
+    npm run dev        # http://localhost:4321, recarrega sozinho
+    npm run build      # gera a pasta dist/ (é ela que vai para o servidor)
+    npm run preview    # vê o dist/ como vai ficar no ar
 
-## Estrutura (redesign de 29/11/2026)
-- `index.html`: página única com as secções (início, A Climeq, especialidades, exames, convênio, diferenciais, avaliações, contato).
-- `estilo.css`: todo o visual. Cores da marca em `:root`.
-- `site.js`: links de WhatsApp com mensagem pronta (`linkWhatsApp`, `mensagemEspecialidade`, `mensagemExame`), menu do celular, busca e filtros das especialidades, animações.
-  Cada botão marca o assunto com `data-wa-esp`, `data-wa-exame` ou `data-wa-texto`; sem JavaScript, o botão abre o WhatsApp sem mensagem.
-- `icones.svg`: ícones Lucide (licença ISC) e o logo do WhatsApp (Simple Icons, CC0).
-- `img/`: fotos da clínica (webp) e o logo oficial da SulAmérica (`sulamerica.svg`, do Relato Integrado 2025 via Wikimedia Commons).
+## Publicar
+O servidor (Hostinger, `ssh climeq`) serve o site pelo Caddy a partir de `/var/www/climeq-site`, ao lado do painel em
+`painel.clinicaclimeq.com.br` (bloco `clinicaclimeq.com.br` em `/etc/caddy/Caddyfile`; não mexer no Caddyfile).
+Nunca correr `instalar-servidor.sh` do outro repositório: reescreve o Caddyfile e tira o site do ar.
 
-Para ver no PC: `python -m http.server 5610 --directory C:\Users\pedro\site-climeq` e abrir http://localhost:5610.
+Antes de publicar, guardar a versão que está no ar (para poder voltar atrás):
 
-## Publicar (o site novo está no ar desde 29/11/2026)
-O Caddy serve `/var/www/climeq-site` (bloco `clinicaclimeq.com.br` em `/etc/caddy/Caddyfile`; não mexer no Caddyfile).
-A cópia do site anterior ficou em `/var/www/climeq-site.antes-20261129`.
+    ssh climeq "cp -a /var/www/climeq-site /var/www/climeq-site.antes-$(date +%Y%m%d)"
 
-    tar -cf - --exclude=.git --exclude=README.md --exclude=.gitignore . | ssh climeq "mkdir -p /tmp/site-novo && tar -xf - -C /tmp/site-novo && cp -a /tmp/site-novo/. /var/www/climeq-site/ && chmod -R a+rX /var/www/climeq-site && rm -rf /tmp/site-novo"
+Publicar o `dist/` (troca o conteúdo inteiro da pasta):
 
-**Cache:** o servidor não manda `Cache-Control`, por isso o navegador guarda o CSS/JS antigo. A cada publicação com
-mudanças em `estilo.css`, `site.js` ou `icones.svg`, trocar a versão `?v=...` nos dois HTML (está em todos os links).
+    npm run build
+    tar -cf - -C dist . | ssh climeq "rm -rf /tmp/site-novo && mkdir -p /tmp/site-novo && tar -xf - -C /tmp/site-novo && rm -rf /var/www/climeq-site.novo && mv /tmp/site-novo /var/www/climeq-site.novo && chmod -R a+rX /var/www/climeq-site.novo && mv /var/www/climeq-site /var/www/climeq-site.velho && mv /var/www/climeq-site.novo /var/www/climeq-site && rm -rf /var/www/climeq-site.velho"
+
+**Cache:** o Astro põe um código no nome de cada CSS/JS (`assets/main.XXXX.css`), por isso o navegador vai sempre
+buscar a versão nova; já não é preciso trocar `?v=...` à mão.
+
+## Histórico
+- 29/11/2026: veio da pasta `site/` do repositório `Automacao_climeq`; primeiro redesenho em HTML estático.
+  A cópia do site de antes ficou em `/var/www/climeq-site.antes-20261129`.
+- 02/12/2026: refeito em Astro + React + shadcn/ui (mesmos textos, links e SEO; sem a marca d'água no fundo).

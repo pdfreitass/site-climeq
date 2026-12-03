@@ -1,0 +1,547 @@
+---
+import Layout from "@/layouts/main.astro"
+import { botao } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
+import { Separator } from "@/components/ui/separator"
+import { WhatsAppIcon } from "@/components/icones"
+import Galeria from "@/components/Galeria"
+import EstadoRecepcao from "@/components/EstadoRecepcao"
+import Contador from "@/components/Contador"
+import Especialidades from "@/components/Especialidades"
+import Exames from "@/components/Exames"
+import ZapFlutuante from "@/components/ZapFlutuante"
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Banknote,
+  Clock,
+  CreditCard,
+  HeartHandshake,
+  MapPin,
+  Navigation,
+  Phone,
+  QrCode,
+  Star,
+  Stethoscope,
+  Trophy,
+  Users,
+  Video,
+} from "lucide-react"
+import {
+  GOOGLE_MAPS,
+  INSTAGRAM,
+  INSTAGRAM_IPE,
+  linkWhatsApp,
+  MAPA_EMBED,
+  MENSAGENS,
+  ROTA,
+  TELEFONE,
+  TELEFONE_VISIVEL,
+  WHATSAPP_VISIVEL,
+} from "@/lib/climeq"
+
+const atalhos = [
+  { rotulo: "Clínico geral", termo: "clínica geral" },
+  { rotulo: "Psiquiatria", termo: "psiquiatria" },
+  { rotulo: "Coração", termo: "coração" },
+  { rotulo: "Crianças", termo: "criança" },
+  { rotulo: "Psicologia", termo: "psicologia" },
+]
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  "@id": "https://clinicaclimeq.com.br/#clinica",
+  name: "Climeq – Clínica Médica Multidisciplinar",
+  alternateName: ["Climeq", "Clínica Climeq", "Climeq Teresópolis"],
+  legalName: "Clínica Médica Equipe Multidisciplinar Ltda",
+  taxID: "31.901.260/0001-61",
+  url: "https://clinicaclimeq.com.br/",
+  logo: "https://clinicaclimeq.com.br/logo-climeq.png",
+  image: ["https://clinicaclimeq.com.br/logo-climeq.png", "https://clinicaclimeq.com.br/img/consultorio.webp"],
+  description:
+    "Clínica médica multidisciplinar em Teresópolis (RJ) há 27 anos, com clínica geral, psiquiatria e mais de 20 especialidades, exames com laudo, consultas particulares a preço popular e convênio SulAmérica.",
+  telephone: "+55-21-2742-1431",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+55-21-98986-4137",
+      contactType: "customer service",
+      areaServed: "BR",
+      availableLanguage: "Portuguese",
+    },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Avenida Delfim Moreira, 598, 1º andar",
+    addressLocality: "Teresópolis",
+    addressRegion: "RJ",
+    postalCode: "25953-235",
+    addressCountry: "BR",
+  },
+  areaServed: { "@type": "City", name: "Teresópolis" },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "21:00",
+    },
+  ],
+  medicalSpecialty: [
+    "PrimaryCare", "Psychiatric", "Cardiovascular", "Endocrine", "Dermatologic", "Pediatric",
+    "Otolaryngologic", "Gynecologic", "Neurologic", "Gastroenterologic", "Musculoskeletal", "Physiotherapy",
+  ],
+  founder: { "@type": "Person", name: "Dra. Claudia Lauand", jobTitle: "Diretora médica" },
+  employee: { "@type": "Physician", name: "Dra. Claudia Lauand", medicalSpecialty: ["PrimaryCare", "Psychiatric"] },
+  hasMap: "https://www.google.com/maps?cid=7264906885671596159",
+  sameAs: ["https://www.instagram.com/clinicaclimeq/", "https://www.google.com/maps?cid=7264906885671596159"],
+  paymentAccepted: "Cartão de débito, cartão de crédito, Pix, dinheiro",
+  currenciesAccepted: "BRL",
+}
+
+const titulo = "Climeq · Clínica Médica Multidisciplinar em Teresópolis"
+---
+
+<Layout
+  inicio
+  titulo={titulo}
+  descricao="Climeq, clínica médica multidisciplinar em Teresópolis (RJ) há 27 anos. Mais de 20 especialidades, exames, consultas particulares a preço popular e convênio SulAmérica. Agende pelo WhatsApp."
+  canonico="https://clinicaclimeq.com.br/"
+>
+  <Fragment slot="head">
+    <meta name="facebook-domain-verification" content="k36n7z1na93mchb3463mu8yv4tmu1d" />
+    <link rel="preload" href="/img/atendimento.webp" as="image" type="image/webp" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Climeq" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content="Há 27 anos cuidando de Teresópolis. Mais de 20 especialidades, exames, consultas a preço popular e convênio SulAmérica." />
+    <meta property="og:url" content="https://clinicaclimeq.com.br/" />
+    <meta property="og:image" content="https://clinicaclimeq.com.br/logo-climeq.png" />
+    <meta property="og:image:alt" content="Logotipo da Climeq" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <!-- Início -->
+  <section id="inicio" aria-labelledby="hero-titulo" class="relative overflow-hidden">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-8 pb-14 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8 lg:pt-14 lg:pb-20">
+      <div class="flex flex-col gap-6">
+        <p class="entrar text-sm font-semibold text-primary" style="--i:0">Há 27 anos em Teresópolis</p>
+        <h1 id="hero-titulo" class="entrar text-[2.6rem] leading-[1.02] font-bold tracking-[-0.035em] text-mata sm:text-6xl lg:text-[4.4rem]" style="--i:1">
+          Sua saúde merece cuidado, atenção e confiança.
+        </h1>
+        <p class="entrar max-w-xl text-lg text-muted-foreground sm:text-xl" style="--i:2">
+          Mais de 20 especialidades num só lugar, com atendimento humanizado e consultas particulares a preço acessível.
+        </p>
+        <div class="entrar flex flex-col gap-3 sm:flex-row sm:items-center" style="--i:3">
+          <a class={botao({ size: "xl", className: "h-14 px-6 text-[1.05rem]" })} data-slot="button" href={linkWhatsApp()} target="_blank" rel="noopener">
+              <WhatsAppIcon data-icon="inline-start" />
+              Agendar pelo WhatsApp
+            </a>
+          <a
+            href={GOOGLE_MAPS}
+            target="_blank"
+            rel="noopener"
+            class="group flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-muted"
+            aria-label="Nota 4,9 no Google, em 338 avaliações. Ler as avaliações"
+          >
+            <span class="flex gap-0.5 text-ipe" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map(() => <Star className="size-4 fill-current" />)}
+            </span>
+            <span class="text-sm leading-tight">
+              <strong class="text-foreground">4,9 no Google</strong>
+              <span class="block text-muted-foreground">338 avaliações</span>
+            </span>
+          </a>
+        </div>
+        <EstadoRecepcao client:idle className="entrar" />
+        <div class="entrar flex flex-col gap-3 pt-2" style="--i:4">
+          <p id="atalhos-titulo" class="text-sm font-medium text-muted-foreground">O que você procura?</p>
+          <div class="flex flex-wrap gap-2" role="group" aria-labelledby="atalhos-titulo">
+            {
+              atalhos.map((a) => (
+                <a
+                  href="#especialidades"
+                  data-atalho={a.termo}
+                  class="rounded-full border bg-card px-4 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+                >
+                  {a.rotulo}
+                </a>
+              ))
+            }
+            <a
+              href="#exames"
+              class="rounded-full border bg-card px-4 py-2 text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-primary hover:text-primary"
+              >Exames</a
+            >
+          </div>
+        </div>
+      </div>
+      <div class="entrar" style="--i:2">
+        <Galeria client:load />
+      </div>
+    </div>
+
+    <!-- Credenciais -->
+    <div class="bg-mata text-white">
+      <ul aria-label="Por que confiar na Climeq" class="mx-auto grid max-w-7xl grid-cols-2 gap-px px-4 sm:px-6 md:grid-cols-5 lg:px-8">
+        <li class="flex flex-col gap-0.5 py-6 md:py-8">
+          <strong class="font-heading text-3xl font-semibold"><Contador client:visible valor={27} /> anos</strong>
+          <span class="text-sm text-mata-texto">de história</span>
+        </li>
+        <li class="flex flex-col gap-0.5 py-6 md:py-8">
+          <a href={GOOGLE_MAPS} target="_blank" rel="noopener" class="group flex flex-col gap-0.5">
+            <strong class="flex items-center gap-1.5 font-heading text-3xl font-semibold">
+              <Star className="size-6 fill-ipe text-ipe" aria-hidden="true" />4,9
+            </strong>
+            <span class="text-sm text-mata-texto group-hover:text-white group-hover:underline"><Contador client:visible valor={338} /> avaliações no Google</span>
+          </a>
+        </li>
+        <li class="flex flex-col gap-0.5 py-6 md:py-8">
+          <strong class="font-heading text-3xl font-semibold">+20</strong>
+          <span class="text-sm text-mata-texto">especialidades</span>
+        </li>
+        <li class="flex flex-col gap-0.5 py-6 md:py-8">
+          <strong class="font-heading text-2xl font-semibold md:text-3xl">SulAmérica</strong>
+          <span class="text-sm text-mata-texto">convênio aceito</span>
+        </li>
+        <li class="col-span-2 flex flex-col gap-0.5 border-t border-white/10 py-6 md:col-span-1 md:border-t-0 md:py-8">
+          <strong class="flex items-center gap-2 font-heading text-2xl font-semibold md:text-3xl">
+            <Trophy className="size-6 text-ipe" aria-hidden="true" />IPP 2026
+          </strong>
+          <span class="text-sm text-mata-texto">Prêmio Cliente Satisfeito</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- A Climeq -->
+  <section id="a-climeq" aria-labelledby="sobre-titulo" class="py-20 lg:py-28">
+    <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <div class="grid grid-cols-5 grid-rows-[auto_auto] gap-3">
+        <img src="/img/consultorio.webp" width="680" height="382" loading="lazy" alt="Consultório médico da Climeq, com mesa e maca" class="col-span-5 aspect-[16/9] w-full rounded-3xl object-cover" />
+        <img src="/img/fisioterapia.webp" width="680" height="382" loading="lazy" alt="Sala de fisioterapia da Climeq, com espaldar e materiais de exercício" class="col-span-3 aspect-[4/3] w-full rounded-3xl object-cover" />
+        <img src="/img/sala-tea.webp" width="680" height="382" loading="lazy" alt="Sala de atendimento infantil da Climeq, com brinquedos e poltrona" class="col-span-2 aspect-[3/4] h-full w-full rounded-3xl object-cover sm:aspect-auto" />
+      </div>
+      <div class="flex flex-col gap-5">
+        <h2 id="sobre-titulo" class="text-4xl leading-tight font-bold tracking-tight text-mata sm:text-5xl">
+          Uma clínica que Teresópolis conhece há 27 anos.
+        </h2>
+        <p class="text-lg text-muted-foreground">
+          A Climeq reúne médicos, psicólogos, nutricionistas, fisioterapeutas e outros profissionais de saúde num só
+          lugar, em frente ao Shopping Teresópolis. Assim, você e a sua família são atendidos com atenção, perto de casa
+          e com um valor justo.
+        </p>
+        <p class="text-lg text-muted-foreground">Atendemos pelo convênio SulAmérica e com consultas particulares a preço popular.</p>
+        <Card className="mt-2 border-l-4 border-l-primary">
+          <CardHeader className="flex flex-row items-start gap-4">
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary">
+              <Stethoscope className="size-6" aria-hidden="true" />
+            </span>
+            <div class="flex flex-col gap-1">
+              <CardDescription>Direção</CardDescription>
+              <CardTitle className="font-heading text-xl">Dra. Claudia Lauand</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p class="text-muted-foreground">
+              Atende clínica médica e psiquiatria, com renovação de receitas e acompanhamento de tratamento, presencial e on-line.
+            </p>
+          </CardContent>
+          <CardFooter>
+            <a class={botao({ variant: "link", className: "h-auto px-0 text-base" })} data-slot="button" href={linkWhatsApp(MENSAGENS.claudia)} target="_blank" rel="noopener">
+                Agendar com a Dra. Claudia
+                <ArrowRight data-icon="inline-end" />
+              </a>
+          </CardFooter>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Especialidades -->
+  <section id="especialidades" aria-labelledby="esp-titulo" class="border-y bg-muted/60 py-20 lg:py-28">
+    <div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
+      <div class="flex max-w-2xl flex-col gap-3">
+        <h2 id="esp-titulo" class="text-4xl font-bold tracking-tight text-mata sm:text-5xl">Especialidades</h2>
+        <p class="text-lg text-muted-foreground">
+          Escolha a especialidade e fale direto com a recepção pelo WhatsApp. A mensagem já vai pronta.
+        </p>
+      </div>
+      <Especialidades client:visible />
+    </div>
+  </section>
+
+  <!-- Projeto Ipê -->
+  <section id="projeto-ipe" aria-labelledby="ipe-titulo" class="py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid overflow-hidden rounded-[2rem] bg-ipe-suave lg:grid-cols-[1.15fr_1fr]">
+        <div class="flex flex-col gap-6 p-7 sm:p-10 lg:p-14">
+          <div class="flex items-center gap-4">
+            <img src="/img/projeto-ipe.webp" width="480" height="480" loading="lazy" alt="Logotipo do Projeto Ipê: intervir, prevenir e estimular" class="size-20 rounded-2xl bg-white object-contain p-1 shadow-sm" />
+            <p class="text-sm font-semibold text-[#7a5600]">Projeto Ipê,<br />dentro da Climeq</p>
+          </div>
+          <h2 id="ipe-titulo" class="text-3xl leading-tight font-bold tracking-tight text-mata sm:text-4xl">
+            Intervir, prevenir e estimular, em cada fase da vida.
+          </h2>
+          <p class="text-lg text-[#4a3d1c]">
+            O Projeto Ipê funciona aqui na Climeq, com a psicóloga Alessandra P. Tappes, responsável pelo projeto e
+            supervisora em ABA e Modelo Denver. São intervenções, terapias e avaliações com cuidado integrado,
+            respeitando a história, as necessidades e a singularidade de cada pessoa.
+          </p>
+          <ul class="flex flex-wrap gap-2" aria-label="Para quem é">
+            {["Crianças", "Adolescentes", "Adultos", "Idosos"].map((p) => (
+              <li><Badge variant="outline" className="h-8 border-[#e6cf8f] bg-white px-3 text-sm">{p}</Badge></li>
+            ))}
+          </ul>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <a class={botao({ size: "xl" })} data-slot="button" href={linkWhatsApp(MENSAGENS.ipe)} target="_blank" rel="noopener">
+                <WhatsAppIcon data-icon="inline-start" />
+                Falar sobre o Projeto Ipê
+              </a>
+            <a class={botao({ variant: "outline", size: "xl", className: "border-[#e6cf8f] bg-white/60" })} data-slot="button" href={INSTAGRAM_IPE} target="_blank" rel="noopener">
+                Instagram do projeto
+                <ArrowUpRight data-icon="inline-end" />
+              </a>
+          </div>
+        </div>
+        <div class="flex flex-col gap-8 bg-mata p-7 text-white sm:p-10 lg:p-14">
+          <div class="flex flex-col gap-4">
+            <h3 class="text-xl font-semibold">Equipe multidisciplinar</h3>
+            <ul class="flex flex-wrap gap-2">
+              {["Psicologia", "Fonoaudiologia", "Fisioterapia", "Psicomotricidade", "Terapia Ocupacional", "Psicopedagogia", "Neuropsicologia"].map((p) => (
+                <li class="rounded-full bg-white/10 px-3 py-1.5 text-sm">{p}</li>
+              ))}
+            </ul>
+          </div>
+          <dl class="flex flex-col divide-y divide-white/10">
+            <div class="flex flex-col gap-1 py-4 first:pt-0">
+              <dt class="font-heading text-lg font-semibold text-ipe">Modelo Denver</dt>
+              <dd class="text-mata-texto">Intervenção precoce para crianças.</dd>
+            </div>
+            <div class="flex flex-col gap-1 py-4">
+              <dt class="font-heading text-lg font-semibold text-ipe">ABA</dt>
+              <dd class="text-mata-texto">Análise do Comportamento Aplicada.</dd>
+            </div>
+            <div class="flex flex-col gap-1 py-4">
+              <dt class="font-heading text-lg font-semibold text-ipe">Avaliações</dt>
+              <dd class="text-mata-texto">Com testes, conforme indicação profissional.</dd>
+            </div>
+          </dl>
+          <p class="mt-auto text-sm text-mata-texto">Atendimento pelo SulAmérica e particular. Consulte a cobertura de cada serviço.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Exames -->
+  <section id="exames" aria-labelledby="exames-titulo" class="border-y bg-muted/60 py-20 lg:py-28">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
+      <div class="flex flex-col gap-6">
+        <h2 id="exames-titulo" class="text-4xl font-bold tracking-tight text-mata sm:text-5xl">Exames</h2>
+        <p class="text-lg text-muted-foreground">
+          Realizados por especialistas, com laudo médico. Em muitos deles, o resultado sai na hora.
+        </p>
+        <ol class="flex flex-col gap-4">
+          {
+            [
+              "Envie o pedido médico pelo WhatsApp.",
+              "Diga se é particular ou SulAmérica.",
+              "A recepção confirma o dia, o preparo e o valor.",
+            ].map((t, n) => (
+              <li class="flex items-center gap-4">
+                <span class="flex size-10 shrink-0 items-center justify-center rounded-full bg-mata font-heading text-lg font-semibold text-white">
+                  {n + 1}
+                </span>
+                <span class="text-base font-medium">{t}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <a class={botao({ size: "xl", className: "w-full sm:w-fit" })} data-slot="button" href={linkWhatsApp(MENSAGENS.pedidoExame)} target="_blank" rel="noopener">
+            <WhatsAppIcon data-icon="inline-start" />
+            Enviar pedido de exame
+          </a>
+      </div>
+      <Exames client:visible />
+    </div>
+  </section>
+
+  <!-- Convênio -->
+  <section id="convenio" aria-labelledby="conv-titulo" class="py-20 lg:py-28">
+    <div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
+      <h2 id="conv-titulo" class="text-4xl font-bold tracking-tight text-mata sm:text-5xl">Convênio e pagamento</h2>
+      <div class="grid gap-4 lg:grid-cols-3">
+        <Card>
+          <CardHeader className="gap-4">
+            <img src="/img/sulamerica.svg" width="500" height="128" alt="SulAmérica" loading="lazy" class="h-10 w-auto self-start" />
+            <CardTitle className="font-heading text-xl">Atendemos pelo convênio SulAmérica</CardTitle>
+            <CardDescription className="text-base">
+              Nas consultas médicas e nas terapias, conforme as regras do plano. Tenha em mãos a carteirinha e o token do aplicativo.
+            </CardDescription>
+          </CardHeader>
+          <CardFooter className="mt-auto">
+            <a class={botao({ variant: "link", className: "h-auto px-0 text-base" })} data-slot="button" href={linkWhatsApp(MENSAGENS.sulamerica)} target="_blank" rel="noopener">
+                Agendar pela SulAmérica
+                <ArrowRight data-icon="inline-end" />
+              </a>
+          </CardFooter>
+        </Card>
+        <Card className="bg-mata text-white ring-0">
+          <CardHeader className="gap-4">
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-white/10 text-luz">
+              <HeartHandshake className="size-6" aria-hidden="true" />
+            </span>
+            <CardTitle className="font-heading text-xl">Consultas particulares a preço popular.</CardTitle>
+            <CardDescription className="text-base text-mata-texto">
+              Valores acessíveis, sem abrir mão da qualidade. Se tem outro plano de saúde, emitimos nota fiscal para você
+              pedir o reembolso ao seu convênio.
+            </CardDescription>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-heading text-xl">Formas de pagamento</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ul class="grid grid-cols-2 gap-2">
+              <li class="flex items-center gap-2 rounded-xl bg-muted px-3 py-3 text-sm font-medium"><CreditCard className="size-4 text-primary" aria-hidden="true" />Débito</li>
+              <li class="flex items-center gap-2 rounded-xl bg-muted px-3 py-3 text-sm font-medium"><CreditCard className="size-4 text-primary" aria-hidden="true" />Crédito</li>
+              <li class="flex items-center gap-2 rounded-xl bg-muted px-3 py-3 text-sm font-medium"><QrCode className="size-4 text-primary" aria-hidden="true" />Pix</li>
+              <li class="flex items-center gap-2 rounded-xl bg-muted px-3 py-3 text-sm font-medium"><Banknote className="size-4 text-primary" aria-hidden="true" />Dinheiro</li>
+            </ul>
+          </CardContent>
+          <CardFooter className="mt-auto">
+            <p class="text-sm text-muted-foreground">Parcelamos sem juros, conforme as condições da clínica.</p>
+          </CardFooter>
+        </Card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por que escolher -->
+  <section aria-labelledby="dif-titulo" class="pb-20 lg:pb-28">
+    <div class="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:px-6 lg:px-8">
+      <h2 id="dif-titulo" class="text-4xl font-bold tracking-tight text-mata sm:text-5xl">Por que escolher a Climeq</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
+        <div class="flex flex-col justify-end gap-2 rounded-3xl bg-primary p-7 text-primary-foreground lg:row-span-2">
+          <p class="font-heading text-7xl leading-none font-bold tracking-tight lg:text-8xl"><Contador client:visible valor={27} /></p>
+          <p class="text-xl font-semibold">anos</p>
+          <p class="text-primary-foreground/85">de história cuidando da saúde de Teresópolis.</p>
+        </div>
+        <figure class="overflow-hidden rounded-3xl sm:col-span-1 lg:col-span-2 lg:row-span-1">
+          <img src="/img/espaco-infantil.webp" width="680" height="382" loading="lazy" alt="Espaço infantil da Climeq, com estantes de brinquedos e mesinha" class="size-full min-h-56 object-cover transition-transform duration-700 hover:scale-105" />
+        </figure>
+        {
+          [
+            { Icone: Users, t: "Atendimento multidisciplinar", d: "Mais de 20 especialidades e terapias, para cuidar de você por inteiro." },
+            { Icone: HeartHandshake, t: "Preço acessível", d: "Consultas particulares a preço popular, e convênio SulAmérica." },
+            { Icone: Video, t: "Presencial e on-line", d: "Algumas especialidades também atendem on-line, quando disponível." },
+            { Icone: MapPin, t: "No centro da cidade", d: "Em frente ao Shopping Teresópolis, fácil de chegar." },
+          ].map(({ Icone, t, d }) => (
+            <div class="flex flex-col gap-2 rounded-3xl border bg-card p-6">
+              <Icone className="mb-2 size-6 text-primary" aria-hidden="true" />
+              <h3 class="text-lg font-semibold">{t}</h3>
+              <p class="text-sm text-muted-foreground">{d}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Avaliações -->
+  <section aria-labelledby="aval-titulo" class="bg-mata text-white">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.3fr_1fr] lg:px-8 lg:py-20">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <p class="font-heading text-8xl leading-none font-bold tracking-tight text-white sm:text-9xl" aria-hidden="true">
+          <Contador client:visible valor={4.9} casas={1} />
+        </p>
+        <div class="flex flex-col gap-3">
+          <p class="flex gap-1 text-ipe" aria-hidden="true">
+            {[0, 1, 2, 3, 4].map(() => <Star className="size-6 fill-current" />)}
+          </p>
+          <h2 id="aval-titulo" class="text-2xl leading-snug font-semibold sm:text-3xl">
+            Nota 4,9 no Google, em 338 avaliações de pacientes.
+          </h2>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4 lg:items-end">
+        <div class="flex items-center gap-4 rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+          <Trophy className="size-8 text-ipe" aria-hidden="true" />
+          <p><strong class="font-heading text-lg">Prêmio IPP 2026</strong><br /><span class="text-mata-texto">Pesquisa Cliente Satisfeito</span></p>
+        </div>
+        <a class={botao({ variant: "claro", size: "xl" })} data-slot="button" href={GOOGLE_MAPS} target="_blank" rel="noopener">
+            Ler as avaliações no Google
+            <ArrowUpRight data-icon="inline-end" />
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato" aria-labelledby="contato-titulo" class="py-20 lg:py-28">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+      <div class="flex flex-col gap-8">
+        <h2 id="contato-titulo" class="text-4xl font-bold tracking-tight text-mata sm:text-5xl">Contato e localização</h2>
+        <dl class="flex flex-col gap-5">
+          <div class="flex gap-4">
+            <dt class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><MapPin className="size-5" aria-hidden="true" /><span class="sr-only">Endereço</span></dt>
+            <dd class="text-base">Avenida Delfim Moreira, 598, 1º andar<br />Várzea, Teresópolis, RJ, 25953-235<br /><span class="text-muted-foreground">Em frente ao Shopping Teresópolis</span></dd>
+          </div>
+          <div class="flex gap-4">
+            <dt class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><WhatsAppIcon className="size-5" /><span class="sr-only">WhatsApp</span></dt>
+            <dd class="flex items-center text-base"><a class="font-medium underline-offset-4 hover:underline" href={linkWhatsApp()} target="_blank" rel="noopener">{WHATSAPP_VISIVEL}</a></dd>
+          </div>
+          <div class="flex gap-4">
+            <dt class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><Phone className="size-5" aria-hidden="true" /><span class="sr-only">Telefone</span></dt>
+            <dd class="flex items-center text-base"><a class="font-medium underline-offset-4 hover:underline" href={`tel:${TELEFONE}`}>{TELEFONE_VISIVEL}</a></dd>
+          </div>
+          <div class="flex gap-4">
+            <dt class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><Clock className="size-5" aria-hidden="true" /><span class="sr-only">Recepção</span></dt>
+            <dd class="flex flex-col gap-1 text-base">
+              <EstadoRecepcao client:idle curto />
+              <span>Segunda a sexta, das 8h às 21h</span>
+              <span class="text-sm text-muted-foreground">A agenda de cada especialidade varia: consulte pelo WhatsApp.</span>
+            </dd>
+          </div>
+          <div class="flex gap-4">
+            <dt class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><ArrowUpRight className="size-5" aria-hidden="true" /><span class="sr-only">Instagram</span></dt>
+            <dd class="flex items-center text-base"><a class="font-medium underline-offset-4 hover:underline" href={INSTAGRAM} target="_blank" rel="noopener">@clinicaclimeq</a></dd>
+          </div>
+        </dl>
+        <Separator />
+        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a class={botao({ size: "xl" })} data-slot="button" href={linkWhatsApp()} target="_blank" rel="noopener"><WhatsAppIcon data-icon="inline-start" />Agendar pelo WhatsApp</a>
+          <a class={botao({ variant: "outline", size: "xl" })} data-slot="button" href={ROTA} target="_blank" rel="noopener"><Navigation data-icon="inline-start" />Traçar rota</a>
+          <a class={botao({ variant: "outline", size: "xl" })} data-slot="button" href={`tel:${TELEFONE}`}><Phone data-icon="inline-start" />Ligar</a>
+        </div>
+      </div>
+      <div class="min-h-80 overflow-hidden rounded-3xl border bg-muted lg:min-h-full">
+        <iframe
+          title="Mapa: Climeq, Avenida Delfim Moreira, 598, Teresópolis"
+          src={MAPA_EMBED}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="size-full min-h-80 border-0"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <ZapFlutuante slot="fim" client:idle />
+</Layout>
+
+<script>
+  // Atalhos do topo: preenchem a busca de especialidades e levam até lá.
+  document.querySelectorAll<HTMLAnchorElement>("[data-atalho]").forEach((a) => {
+    a.addEventListener("click", () => {
+      const termo = a.dataset.atalho ?? ""
+      // A busca pode ainda não ter carregado (só carrega ao aparecer): fica guardado para ela ler.
+      ;(window as unknown as { climeqProcura?: string }).climeqProcura = termo
+      window.dispatchEvent(new CustomEvent("climeq:procurar", { detail: termo }))
+    })
+  })
+</script>
