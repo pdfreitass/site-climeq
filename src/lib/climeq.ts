@@ -23,6 +23,22 @@ export const MENSAGENS = {
     "Olá! Acessei o site da Climeq e tenho o convênio SulAmérica. Gostaria de informações para agendar.",
 }
 
+/** Anos de clínica, confirmados pelo Pedro em dezembro de 2026. */
+export const ANOS = 30
+/** Registro da Dra. Claudia Lauand. Não tem RQE: o site não a pode apresentar como especialista. */
+export const CRM_CLAUDIA = "CRM-RJ 52593949"
+
+/** Páginas do site, na ordem do menu. */
+export const PAGINAS = [
+  { href: "/a-climeq.html", rotulo: "A Climeq" },
+  { href: "/especialidades.html", rotulo: "Especialidades" },
+  { href: "/exames.html", rotulo: "Exames" },
+  { href: "/projeto-ipe.html", rotulo: "Projeto Ipê" },
+  { href: "/estrutura.html", rotulo: "Estrutura" },
+  { href: "/convenios.html", rotulo: "Convênios" },
+  { href: "/contato.html", rotulo: "Contato" },
+]
+
 /** Link wa.me com a mensagem já escrita (codificada corretamente). */
 export function linkWhatsApp(mensagem: string = MENSAGEM_GERAL) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem.trim())}`
@@ -60,18 +76,20 @@ export type Especialidade = {
   desc: string
   busca: string
   tipo?: "atendimento"
+  /** Exames da lista EXAMES que aparecem na página da especialidade. */
+  exames?: string[]
 }
 
 export const ESPECIALIDADES: Especialidade[] = [
   { nome: "Clínica Médica e Clínica Geral", assunto: "Clínica Médica", cat: "medica", icone: "stethoscope", desc: "Para adultos e toda a família, com acompanhamento de rotina.", busca: "clinico geral adulto familia check-up" },
   { nome: "Psiquiatria", assunto: "Psiquiatria", cat: "medica", icone: "brain", desc: "Acompanhamento e renovação de tratamento, presencial e on-line.", busca: "psiquiatra ansiedade depressao receita saude mental" },
-  { nome: "Cardiologia", assunto: "Cardiologia", cat: "medica", icone: "heart-pulse", desc: "Consultas e exames do coração, com laudo médico.", busca: "cardiologista coracao pressao" },
+  { nome: "Cardiologia", assunto: "Cardiologia", cat: "medica", icone: "heart-pulse", desc: "Consultas e exames do coração, com laudo médico.", busca: "cardiologista coracao pressao", exames: ["Eletrocardiograma (ECG)", "Ecocardiograma e Doppler do coração", "Doppler das carótidas", "Holter 24 horas", "MAPA 24 horas"] },
   { nome: "Endocrinologia", assunto: "Endocrinologia", cat: "medica", icone: "droplet", desc: "Diabetes, tireoide, emagrecimento e saúde hormonal.", busca: "endocrinologista diabetes tireoide hormonio emagrecimento" },
   { nome: "Dermatologia", assunto: "Dermatologia", cat: "medica", icone: "scan-face", desc: "Cuidados com a pele, inclusive dermatologia pediátrica.", busca: "dermatologista pele crianca infantil" },
   { nome: "Pediatria", assunto: "Pediatria", cat: "medica", icone: "baby", desc: "Cuidado com as crianças, do bebê ao adolescente.", busca: "pediatra crianca bebe adolescente infantil" },
   { nome: "Otorrinolaringologia", assunto: "Otorrinolaringologia", cat: "medica", icone: "ear", desc: "Ouvido, nariz e garganta, também para crianças.", busca: "otorrino ouvido nariz garganta crianca" },
-  { nome: "Ginecologia", assunto: "Ginecologia", cat: "medica", icone: "venus", desc: "Consultas, ultrassom e preventivo.", busca: "ginecologista mulher preventivo ultrassom" },
-  { nome: "Neurologia", assunto: "Neurologia", cat: "medica", icone: "brain-circuit", desc: "Consultas e exames como eletroencefalograma e mapeamento cerebral.", busca: "neurologista cabeca enxaqueca eeg mapeamento cerebral" },
+  { nome: "Ginecologia", assunto: "Ginecologia", cat: "medica", icone: "venus", desc: "Consultas, ultrassom e preventivo.", busca: "ginecologista mulher preventivo ultrassom", exames: ["Ultrassonografias", "Preventivo"] },
+  { nome: "Neurologia", assunto: "Neurologia", cat: "medica", icone: "brain-circuit", desc: "Consultas e exames como eletroencefalograma e mapeamento cerebral.", busca: "neurologista cabeca enxaqueca eeg mapeamento cerebral", exames: ["Eletroencefalograma (EEG)", "Mapeamento cerebral"] },
   { nome: "Ortopedia", assunto: "Ortopedia", cat: "medica", icone: "bone", desc: "Ossos, articulações e coluna.", busca: "ortopedista osso coluna joelho articulacao" },
   { nome: "Gastroenterologia", assunto: "Gastroenterologia", cat: "medica", icone: "utensils", desc: "Estômago, intestino e fígado.", busca: "gastro estomago intestino figado digestao" },
   { nome: "Angiologia", assunto: "Angiologia", cat: "medica", icone: "droplets", desc: "Circulação e varizes.", busca: "angiologista varizes circulacao vascular" },
@@ -127,26 +145,102 @@ export const EXAMES: GrupoExames[] = [
   },
 ]
 
-/** Recepção aberta ou fechada agora, pela hora de Teresópolis (seg a sex, 8h às 21h). */
+/** Endereço de uma especialidade: "Fisioterapia e RPG" vira "fisioterapia-e-rpg". */
+export function slug(nome: string) {
+  return normalizar(nome)
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+}
+
+/** Página de uma especialidade (o servidor só responde com .html no fim). */
+export const paginaEspecialidade = (e: Especialidade) => `/especialidades/${slug(e.nome)}.html`
+
+/** Feriados de data fixa (mês-dia): nacionais, do estado do Rio (23/04) e de Teresópolis (06/07 e 15/10). */
+const FERIADOS = [
+  "01-01", "04-21", "04-23", "05-01", "07-06", "09-07", "10-12", "10-15", "11-02", "11-15", "11-20", "12-25",
+]
+/** Férias coletivas: primeiro dia, último dia e volta. Depois da volta o aviso some sozinho. */
+export const RECESSO = { inicio: "2026-12-24", fim: "2027-01-10", volta: "2027-01-11" }
+/** Vésperas sem horário confirmado: o site pede para confirmar em vez de prometer. */
+const ESPECIAIS = ["12-24", "12-31"]
+
+const DIA_MS = 86_400_000
+
+/** Domingo de Páscoa (cálculo gregoriano), base das datas móveis. */
+function pascoa(ano: number) {
+  const a = ano % 19
+  const b = Math.floor(ano / 100)
+  const c = ano % 100
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7
+  const m = Math.floor((a + 11 * h + 22 * l) / 451)
+  const n = h + l - 7 * m + 114
+  return Date.UTC(ano, Math.floor(n / 31) - 1, (n % 31) + 1)
+}
+
+/** O dia tem horário normal, é feriado ou tem horário especial? (dia = meia-noite UTC da data local) */
+function tipoDoDia(dia: number): "normal" | "feriado" | "especial" {
+  const mesDia = new Date(dia).toISOString().slice(5, 10)
+  const daPascoa = Math.round((dia - pascoa(new Date(dia).getUTCFullYear())) / DIA_MS)
+  if (FERIADOS.includes(mesDia) || daPascoa === -2) return "feriado"
+  // Carnaval (segunda a Quarta de Cinzas) e Corpus Christi mudam conforme o decreto de cada ano.
+  if (ESPECIAIS.includes(mesDia) || [-48, -47, -46, 60].includes(daPascoa)) return "especial"
+  return "normal"
+}
+
+const emRecesso = (dia: number) => {
+  const data = new Date(dia).toISOString().slice(0, 10)
+  return data >= RECESSO.inicio && data <= RECESSO.fim
+}
+const diaMes = (data: string) => `${data.slice(8)}/${data.slice(5, 7)}`
+const AVISO_RECESSO = {
+  aberta: false,
+  texto: `Em recesso de ${diaMes(RECESSO.inicio)} a ${diaMes(RECESSO.fim)}. A recepção volta dia ${diaMes(RECESSO.volta)}, às 8h.`,
+  curto: "Em recesso",
+}
+
+const fimDeSemana = (dia: number) => [0, 6].includes(new Date(dia).getUTCDay())
+
+/** Recepção aberta ou fechada agora, pela hora de Teresópolis (seg a sex, 8h às 21h, menos feriados). */
 export function estadoRecepcao(agora: Date) {
   const partes = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Sao_Paulo",
-    weekday: "short",
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
     hour: "numeric",
     minute: "numeric",
     hour12: false,
   }).formatToParts(agora)
-  const valor = (tipo: string) => partes.find((p) => p.type === tipo)?.value ?? ""
-  const dia = valor("weekday")
-  const minutos = (parseInt(valor("hour"), 10) % 24) * 60 + parseInt(valor("minute"), 10)
-  const util = ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(dia)
+  const valor = (tipo: string) => Number(partes.find((p) => p.type === tipo)?.value)
+  const hoje = Date.UTC(valor("year"), valor("month") - 1, valor("day"))
+  const minutos = (valor("hour") % 24) * 60 + valor("minute")
   const ABRE = 8 * 60
   const FECHA = 21 * 60
-  if (util && minutos >= ABRE && minutos < FECHA) {
+
+  if (emRecesso(hoje)) return AVISO_RECESSO
+  const tipo = tipoDoDia(hoje)
+  if (tipo === "feriado") {
+    return { aberta: false, texto: "Hoje é feriado. Confirme o horário pelo WhatsApp.", curto: "Hoje é feriado" }
+  }
+  if (tipo === "especial" && !fimDeSemana(hoje)) {
+    return { aberta: false, texto: "Hoje o horário é especial. Confirme pelo WhatsApp.", curto: "Horário especial hoje" }
+  }
+  if (!fimDeSemana(hoje) && minutos >= ABRE && minutos < FECHA) {
     return { aberta: true, texto: "Recepção aberta agora, até às 21h", curto: "Aberta agora" }
   }
-  const abreHoje = util && minutos < ABRE
-  const amanhaUtil = ["Mon", "Tue", "Wed", "Thu"].includes(dia)
-  const quando = abreHoje ? "hoje às 8h" : amanhaUtil ? "amanhã às 8h" : "segunda às 8h"
-  return { aberta: false, texto: `Recepção fechada agora. Abre ${quando}.`, curto: "Fechada agora" }
+
+  let proximo = minutos < ABRE ? hoje : hoje + DIA_MS
+  while (fimDeSemana(proximo)) proximo += DIA_MS
+  if (emRecesso(proximo)) return AVISO_RECESSO
+  if (tipoDoDia(proximo) !== "normal") {
+    return {
+      aberta: false,
+      texto: "Recepção fechada agora. Confirme o próximo horário pelo WhatsApp.",
+      curto: "Fechada agora",
+    }
+  }
+  const dias = (proximo - hoje) / DIA_MS
+  const quando = dias === 0 ? "hoje" : dias === 1 ? "amanhã" : "segunda"
+  return { aberta: false, texto: `Recepção fechada agora. Abre ${quando} às 8h.`, curto: "Fechada agora" }
 }

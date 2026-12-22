@@ -1,0 +1,18 @@
+---
+import Serra from "@/components/Serra.astro"
+
+interface Props {
+  titulo: string
+  texto: string
+}
+const { titulo, texto } = Astro.props
+---
+
+<header class="relative overflow-hidden bg-linear-to-b from-ceu-suave to-[#f7fbf8] pt-11 pb-24 md:pt-19 md:pb-[150px]">
+  <div class="conteudo flex flex-col items-start gap-5">
+    <h1 class="entrar titulo-1">{titulo}</h1>
+    <p class="entrar max-w-[62ch] text-lg text-muted-foreground" style="--i:1">{texto}</p>
+    <div class="entrar flex flex-wrap gap-3 empty:hidden" style="--i:2"><slot /></div>
+  </div>
+  <Serra clara />
+</header>

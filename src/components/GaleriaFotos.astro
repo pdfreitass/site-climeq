@@ -1,0 +1,98 @@
+---
+import { getImage } from "astro:assets"
+import Foto from "@/components/Foto.astro"
+import { botao } from "@/components/ui/button"
+import { FOTOS, type NomeFoto } from "@/lib/fotos"
+
+/* tamanho: colunas e altura no computador; "par" ocupa meia largura no celular. */
+const TAMANHOS = {
+  retrato: "col-span-12 h-[400px] md:col-span-5 md:h-[560px]",
+  destaque: "col-span-12 h-[290px] md:col-span-7 md:h-[560px]",
+  largo: "col-span-12 h-[290px] md:col-span-7 md:h-[430px]",
+  medio: "col-span-12 h-[290px] md:col-span-5 md:h-[430px]",
+  metade: "col-span-12 h-[290px] md:col-span-6 md:h-[430px]",
+  grande: "col-span-12 h-[290px] md:col-span-8 md:h-[430px]",
+  estreito: "col-span-12 h-[290px] md:col-span-4 md:h-[430px]",
+  terco: "col-span-12 h-[290px] md:col-span-4 md:h-[330px]",
+  par: "col-span-6 h-[210px] md:col-span-4 md:h-[330px]",
+}
+
+interface Props {
+  fotos: { nome: NomeFoto; tamanho: keyof typeof TAMANHOS }[]
+}
+
+const itens = await Promise.all(
+  Astro.props.fotos.map(async ({ nome, tamanho }) => ({
+    nome,
+    classe: TAMANHOS[tamanho],
+    ...FOTOS[nome],
+    grande: (await getImage({ src: FOTOS[nome].src, format: "webp", quality: 85 })).src,
+  }))
+)
+---
+
+<div data-galeria>
+  <ul class="grid grid-cols-12 gap-3.5">
+    {
+      itens.map((f) => (
+        <li class={f.classe}>
+          {/* Sem JavaScript o link abre a foto; com ele, abre a janela de ampliar. */}
+          <a href={f.grande} data-foto data-alt={f.alt} data-legenda={f.legenda} aria-label={`Ampliar foto: ${f.alt}`} class="group flex size-full cursor-zoom-in flex-col gap-2 rounded-[18px]">
+            <span class="min-h-0 flex-1 overflow-hidden rounded-[18px] bg-muted">
+              <Foto nome={f.nome} sizes="(min-width: 768px) 55vw, 92vw" class="transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+            </span>
+            <span class="text-[0.95rem] font-medium">{f.legenda}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <dialog aria-label="Foto ampliada" class="m-0 size-full max-h-none max-w-none place-items-center bg-transparent p-4 text-white backdrop:bg-[#07150d]/95 open:grid">
+    <figure class="flex flex-col items-center gap-3">
+      <img alt="" class="max-h-[76vh] max-w-full rounded-xl" />
+      <figcaption aria-live="polite"></figcaption>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button type="button" data-passo="-1" class={botao({ variant: "claro", size: "xl" })}>Anterior</button>
+        <button type="button" data-passo="1" class={botao({ variant: "claro", size: "xl" })}>Próxima</button>
+        <button type="button" data-fechar class={botao({ variant: "contorno-claro", size: "xl" })}>Fechar</button>
+      </div>
+    </figure>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-galeria]").forEach((galeria) => {
+    const fotos = [...galeria.querySelectorAll<HTMLAnchorElement>("[data-foto]")]
+    const janela = galeria.querySelector("dialog")!
+    const imagem = janela.querySelector("img")!
+    const legenda = janela.querySelector("figcaption")!
+    let atual = 0
+
+    const mostrar = (n: number) => {
+      atual = (n + fotos.length) % fotos.length
+      const f = fotos[atual]
+      imagem.src = f.href
+      imagem.alt = f.dataset.alt ?? ""
+      legenda.textContent = `${f.dataset.legenda} (${atual + 1} de ${fotos.length})`
+    }
+
+    fotos.forEach((f, n) =>
+      f.addEventListener("click", (e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return
+        e.preventDefault()
+        mostrar(n)
+        janela.showModal()
+      })
+    )
+    janela.addEventListener("click", (e) => {
+      const alvo = e.target as HTMLElement
+      if (alvo === janela || alvo.closest("[data-fechar]")) janela.close()
+      const passo = alvo.closest<HTMLElement>("[data-passo]")
+      if (passo) mostrar(atual + Number(passo.dataset.passo))
+    })
+    janela.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") mostrar(atual + 1)
+      if (e.key === "ArrowLeft") mostrar(atual - 1)
+    })
+  })
+</script>

@@ -1,0 +1,75 @@
+---
+import Layout from "@/layouts/main.astro"
+import BotaoZap from "@/components/BotaoZap.astro"
+import Chamada from "@/components/Chamada.astro"
+import Foto from "@/components/Foto.astro"
+import { botao } from "@/components/ui/button"
+import { INSTAGRAM_IPE, MENSAGENS } from "@/lib/climeq"
+
+const abordagens = [
+  { t: "Modelo Denver", d: "Intervenção precoce para crianças." },
+  { t: "ABA", d: "Análise do Comportamento Aplicada." },
+  { t: "Avaliações", d: "Com testes, conforme indicação profissional." },
+]
+const equipe = ["Psicologia", "Fonoaudiologia", "Fisioterapia", "Psicomotricidade", "Terapia Ocupacional", "Psicopedagogia", "Neuropsicologia"]
+---
+
+<Layout
+  titulo="Projeto Ipê em Teresópolis · ABA e Modelo Denver na Climeq"
+  descricao="Intervenções, terapias e avaliações para crianças, adolescentes, adultos e idosos, com a psicóloga Alessandra P. Tappes, dentro da Climeq, em Teresópolis."
+  caminho="/projeto-ipe.html"
+>
+  <header class="bg-ipe-suave py-12 md:py-24">
+    <div class="conteudo grid items-center gap-9 md:grid-cols-2 md:gap-20">
+      <div class="flex flex-col items-start gap-5">
+        <img src="/img/projeto-ipe.webp" width="110" height="110" alt="Logotipo do Projeto Ipê: intervir, prevenir e estimular" class="entrar size-27 rounded-2xl bg-white p-1" />
+        <h1 class="entrar titulo-2 md:text-[3.4rem]" style="--i:1">Intervir, prevenir e estimular, em cada fase da vida.</h1>
+        <p class="entrar text-lg" style="--i:2">
+          Para crianças, adolescentes, adultos e idosos, com a psicóloga Alessandra P.&nbsp;Tappes, responsável pelo projeto e supervisora em ABA e Modelo Denver.
+        </p>
+        <div class="entrar flex flex-wrap gap-3" style="--i:3">
+          <BotaoZap mensagem={MENSAGENS.ipe}>Falar sobre o Projeto Ipê</BotaoZap>
+          <a class={botao({ variant: "outline", size: "xl" })} href={INSTAGRAM_IPE} target="_blank" rel="noopener">Instagram do projeto</a>
+        </div>
+      </div>
+      <div class="h-80 overflow-hidden rounded-[18px] md:h-[520px]">
+        <Foto nome="espacoInfantil" prioridade sizes="(min-width: 768px) 45vw, 92vw" />
+      </div>
+    </div>
+  </header>
+  <section class="secao">
+    <div class="surgir conteudo grid items-start gap-9 md:grid-cols-2 md:gap-20">
+      <div class="flex flex-col gap-5">
+        <h2 class="titulo-2">Como trabalhamos</h2>
+        <p class="text-lg text-muted-foreground">
+          Cuidado integrado, respeitando a história, as necessidades e a singularidade de cada pessoa.
+        </p>
+      </div>
+      <dl class="border-t">
+        {
+          abordagens.map((a) => (
+            <div class="border-b py-5">
+              <dt class="titulo-3 font-heading text-mata">{a.t}</dt>
+              <dd class="text-muted-foreground">{a.d}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+  <section class="secao bg-ipe-suave">
+    <div class="surgir conteudo grid items-center gap-9 md:grid-cols-2 md:gap-20">
+      <div class="h-[290px] overflow-hidden rounded-[18px] md:h-[400px]">
+        <Foto nome="salaSelva" sizes="(min-width: 768px) 45vw, 92vw" />
+      </div>
+      <div class="flex flex-col gap-5">
+        <h2 class="titulo-2">Uma equipe em volta de cada pessoa</h2>
+        <ul class="flex flex-wrap gap-2.5">
+          {equipe.map((p) => <li class="rounded-lg border border-[#ead69c] bg-white px-3.5 py-1.5 text-[0.95rem] font-medium">{p}</li>)}
+        </ul>
+        <p>Atendimento pelo SulAmérica e particular. Consulte a cobertura de cada serviço.</p>
+      </div>
+    </div>
+  </section>
+  <Chamada titulo="Converse com o Projeto Ipê." texto="Conte o que você precisa e receba as informações pelo WhatsApp." mensagem={MENSAGENS.ipe} botao="Falar sobre o Projeto Ipê" />
+</Layout>

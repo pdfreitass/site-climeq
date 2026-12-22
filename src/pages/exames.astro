@@ -1,0 +1,51 @@
+---
+import Layout from "@/layouts/main.astro"
+import BotaoZap from "@/components/BotaoZap.astro"
+import Cabecalho from "@/components/Cabecalho.astro"
+import Chamada from "@/components/Chamada.astro"
+import ListaExames from "@/components/ListaExames.astro"
+import { EXAMES, MENSAGENS } from "@/lib/climeq"
+
+const passos = [
+  { t: "Envie o pedido médico", d: "Pode ser uma foto, pelo WhatsApp." },
+  { t: "Diga como vai ser", d: "Particular ou SulAmérica." },
+  { t: "Receba a confirmação", d: "A recepção informa o dia, o preparo e o valor." },
+]
+---
+
+<Layout
+  titulo="Exames com laudo médico em Teresópolis · Climeq"
+  descricao="Eletrocardiograma, ecocardiograma, Holter, MAPA, eletroencefalograma, ultrassonografia, raio X e exames laboratoriais na Climeq, no centro de Teresópolis."
+  caminho="/exames.html"
+>
+  <Cabecalho titulo="Exames com laudo médico" texto="Realizados por especialistas. Em muitos deles, o resultado sai na hora.">
+    <BotaoZap mensagem={MENSAGENS.pedidoExame}>Enviar pedido de exame</BotaoZap>
+  </Cabecalho>
+  <section class="conteudo grid gap-x-16 gap-y-11 pt-10 pb-20 md:grid-cols-2 md:pb-28">
+    {
+      EXAMES.map((g) => (
+        <div class="surgir">
+          <h2 class="titulo-3 border-b-2 border-mata pb-3">{g.titulo}</h2>
+          <ListaExames exames={g.exames} />
+        </div>
+      ))
+    }
+  </section>
+  <section class="secao bg-muted">
+    <div class="surgir conteudo flex flex-col gap-10">
+      <h2 class="titulo-2">Como marcar</h2>
+      <ol class="grid gap-7 md:grid-cols-3">
+        {
+          passos.map((p, n) => (
+            <li class="border-t-2 border-primary pt-4.5">
+              <span class="mb-2.5 block font-heading text-[2rem] leading-none font-bold text-primary" aria-hidden="true">{n + 1}</span>
+              <h3 class="titulo-3">{p.t}</h3>
+              <p class="text-muted-foreground">{p.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+  <Chamada titulo="Tem um pedido médico?" texto="Mande a foto pelo WhatsApp e a recepção cuida do resto." mensagem={MENSAGENS.pedidoExame} botao="Enviar pedido de exame" />
+</Layout>

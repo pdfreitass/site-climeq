@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # Windows
 Thumbs.db
+
+# fotos originais da clínica: ficam só no PC (algumas mostram papéis que podem ter dados de pacientes)
+fotos/originais/

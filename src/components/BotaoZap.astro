@@ -1,0 +1,18 @@
+---
+/* Todo botão de agendar passa por aqui: quando houver agenda on-line (ex.: Amplimed), muda-se só este arquivo. */
+import { botao } from "@/components/ui/button"
+import { WhatsAppIcon } from "@/components/icones"
+import { linkWhatsApp } from "@/lib/climeq"
+
+interface Props {
+  mensagem?: string
+  variant?: "default" | "claro"
+  class?: string
+}
+
+const { mensagem, variant = "default", class: classe } = Astro.props
+---
+
+<a class={botao({ variant, size: "xl", className: classe })} data-slot="button" href={linkWhatsApp(mensagem)} target="_blank" rel="noopener"
+  ><WhatsAppIcon data-icon="inline-start" /><slot>Agendar pelo WhatsApp</slot></a
+>

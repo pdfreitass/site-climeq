@@ -1,0 +1,16 @@
+---
+import Layout from "@/layouts/main.astro"
+import Cabecalho from "@/components/Cabecalho.astro"
+import Chamada from "@/components/Chamada.astro"
+import Especialidades from "@/components/Especialidades"
+---
+
+<Layout
+  titulo="Especialidades médicas e terapias em Teresópolis · Climeq"
+  descricao="Clínica geral, psiquiatria, cardiologia, pediatria, psicologia, fisioterapia e outras especialidades na Climeq, no centro de Teresópolis. Agende pelo WhatsApp."
+  caminho="/especialidades.html"
+>
+  <Cabecalho titulo="Especialidades" texto="Procure pelo nome ou por palavras como coração, coluna e ansiedade. Agende direto com a recepção." />
+  <section class="conteudo pt-8 pb-20 md:pb-28"><Especialidades client:load /></section>
+  <Chamada titulo="Não achou o que procura?" texto="Pergunte à recepção: ela diz se atendemos e indica o profissional certo." botao="Perguntar pelo WhatsApp" />
+</Layout>

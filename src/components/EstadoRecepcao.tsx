@@ -25,9 +25,9 @@ export default function EstadoRecepcao({ curto = false, className }: { curto?: b
     >
       <span className="relative flex size-2.5" aria-hidden="true">
         {estado.aberta && (
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-60 [animation-duration:2s]" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-current opacity-60 [animation-duration:2s]" />
         )}
-        <span className={cn("relative inline-flex size-2.5 rounded-full", estado.aberta ? "bg-primary" : "bg-muted-foreground/60")} />
+        <span className={cn("relative inline-flex size-2.5 rounded-full", "bg-current", !estado.aberta && "opacity-60")} />
       </span>
       {curto ? estado.curto : estado.texto}
     </span>

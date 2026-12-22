@@ -1,11 +1,12 @@
 ---
 import "@/styles/global.css"
-import { botao } from "@/components/ui/button"
-import { WhatsAppIcon } from "@/components/icones"
+import BotaoZap from "@/components/BotaoZap.astro"
 import MenuCelular from "@/components/MenuCelular"
 import {
+  CRM_CLAUDIA,
   INSTAGRAM,
   linkWhatsApp,
+  PAGINAS,
   TELEFONE,
   TELEFONE_VISIVEL,
   WHATSAPP_VISIVEL,
@@ -14,23 +15,21 @@ import {
 interface Props {
   titulo: string
   descricao: string
-  canonico: string
-  /** Na página inicial os links do menu são âncoras; nas outras voltam ao início. */
-  inicio?: boolean
+  /** Endereço da página dentro do site: "/exames.html". Dá o link canônico e a página ativa no menu. */
+  caminho: string
 }
 
-const { titulo, descricao, canonico, inicio = false } = Astro.props
-const base = inicio ? "" : "/"
-const itens = [
-  { href: `${base}#a-climeq`, rotulo: "A Climeq" },
-  { href: `${base}#especialidades`, rotulo: "Especialidades" },
-  { href: `${base}#projeto-ipe`, rotulo: "Projeto Ipê" },
-  { href: `${base}#exames`, rotulo: "Exames" },
-  { href: `${base}#convenio`, rotulo: "Convênio" },
-  { href: `${base}#contato`, rotulo: "Contato" },
-]
+const { titulo, descricao, caminho } = Astro.props
+const canonico = new URL(caminho, Astro.site).href
+const ativa = caminho.startsWith("/especialidades/") ? "/especialidades.html" : caminho
+const colunas = [
+  { titulo: "A clínica", hrefs: ["/a-climeq.html", "/estrutura.html", "/projeto-ipe.html"] },
+  { titulo: "Atendimento", hrefs: ["/especialidades.html", "/exames.html", "/convenios.html", "/contato.html"] },
+].map((c) => ({ ...c, paginas: PAGINAS.filter((p) => c.hrefs.includes(p.href)) }))
+const eloRodape = "inline-block py-1 underline-offset-4 hover:text-white hover:underline"
 ---
 
+<!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
@@ -41,6 +40,16 @@ const itens = [
     <link rel="canonical" href={canonico} />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Climeq" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content="https://clinicaclimeq.com.br/logo-climeq.png" />
+    <meta property="og:image:alt" content="Logotipo da Climeq" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
     <slot name="head" />
   </head>
   <body class="min-h-svh antialiased">
@@ -48,34 +57,27 @@ const itens = [
       >Pular para o conteúdo</a
     >
 
-    <header id="topo" class="topo sticky top-0 z-30 bg-background/95 transition-shadow duration-300 supports-[backdrop-filter]:bg-background/85 supports-[backdrop-filter]:backdrop-blur-md">
-      <div class="mx-auto flex h-18 max-w-7xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-        <a href={inicio ? "#inicio" : "/"} class="flex min-w-0 items-center gap-3" aria-label="Climeq, início">
-          <img src="/img/logo-climeq-128.webp" width="44" height="44" alt="" class="size-11 shrink-0" />
-          <span class="flex min-w-0 flex-col leading-tight">
-            <strong class="font-heading text-xl font-semibold tracking-tight">Climeq</strong>
-            <small class="truncate text-xs text-muted-foreground">Clínica Médica Multidisciplinar</small>
-          </span>
+    <header id="topo" class="topo sticky top-0 z-30 border-b bg-background transition-shadow duration-300">
+      <div class="conteudo flex h-19 items-center gap-5">
+        <a href="/" class="mr-auto flex items-center gap-3 rounded-lg" aria-label="Climeq, início">
+          <img src="/img/logo-climeq-128.webp" width="46" height="46" alt="" class="size-11.5 shrink-0" />
+          <strong class="font-heading text-[1.35rem] font-bold tracking-tight text-mata">Climeq</strong>
         </a>
-        <nav aria-label="Seções do site" class="ml-auto hidden items-center gap-1 xl:flex">
+        <nav aria-label="Páginas do site" class="hidden items-center gap-0.5 xl:flex">
           {
-            itens.map((i) => (
+            PAGINAS.map((p) => (
               <a
-                href={i.href}
-                class="rounded-lg px-3 py-2 text-[0.95rem] font-medium text-foreground/75 transition-colors hover:bg-muted hover:text-foreground"
+                href={p.href}
+                aria-current={p.href === ativa ? "page" : undefined}
+                class="relative rounded-lg px-2.5 py-2.5 text-[0.93rem] font-medium transition-colors after:absolute after:inset-x-2.5 after:bottom-1 after:h-0.5 after:bg-primary after:opacity-0 hover:bg-muted aria-[current=page]:font-semibold aria-[current=page]:text-primary aria-[current=page]:after:opacity-100"
               >
-                {i.rotulo}
+                {p.rotulo}
               </a>
             ))
           }
         </nav>
-        <a class={botao({ size: "lg", className: "ml-auto hidden h-10 px-4 sm:inline-flex xl:ml-2" })} data-slot="button" href={linkWhatsApp()} target="_blank" rel="noopener">
-            <WhatsAppIcon data-icon="inline-start" />
-            Agendar pelo WhatsApp
-          </a>
-        <div class="ml-auto sm:ml-0 xl:hidden">
-          <MenuCelular client:media="(max-width: 1279px)" itens={itens} />
-        </div>
+        <BotaoZap class="hidden h-11 text-[0.95rem] sm:inline-flex">Agendar</BotaoZap>
+        <MenuCelular client:media="(max-width: 1279px)" itens={PAGINAS} atual={ativa} />
       </div>
     </header>
 
@@ -83,46 +85,64 @@ const itens = [
       <slot />
     </main>
 
-    <footer class="bg-mata text-mata-texto">
-      <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
-        <div class="flex gap-4">
-          <img src="/img/logo-climeq-128.webp" width="56" height="56" alt="" loading="lazy" class="size-14 shrink-0 rounded-xl bg-white p-1" />
-          <div class="flex flex-col gap-1 text-sm">
-            <p class="font-heading text-lg font-semibold text-white">Climeq – Clínica Médica Multidisciplinar</p>
-            <p>Razão social: Clínica Médica Equipe Multidisciplinar Ltda</p>
-            <p>CNPJ 31.901.260/0001-61</p>
-            <p>Direção: Dra. Claudia Lauand</p>
-          </div>
+    <footer class="relative -mt-px bg-mata pt-16 pb-24 text-[0.96rem] text-[#dbe8df]">
+      <div class="conteudo grid grid-cols-2 gap-9 md:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+        <div class="col-span-2 flex flex-col gap-3.5 md:col-span-1">
+          <img src="/img/logo-climeq-128.webp" width="64" height="64" alt="" loading="lazy" class="size-16" />
+          <p>
+            Clínica Médica Equipe Multidisciplinar Ltda<br />CNPJ 31.901.260/0001-61<br />Diretora Técnica: Dra. Claudia Lauand<br />Médica, {CRM_CLAUDIA}
+          </p>
         </div>
-        <div class="flex flex-col gap-2 text-sm">
-          <p class="font-semibold text-white">Endereço</p>
-          <p>Avenida Delfim Moreira, 598, 1º andar<br />Várzea, Teresópolis, RJ<br />CEP 25953-235</p>
-        </div>
-        <div class="flex flex-col gap-2 text-sm">
-          <p class="font-semibold text-white">Contato</p>
-          <ul class="flex flex-col gap-1.5">
-            <li><a class="underline-offset-4 hover:text-white hover:underline" href={linkWhatsApp()} target="_blank" rel="noopener">WhatsApp {WHATSAPP_VISIVEL}</a></li>
-            <li><a class="underline-offset-4 hover:text-white hover:underline" href={`tel:${TELEFONE}`}>Telefone {TELEFONE_VISIVEL}</a></li>
-            <li><a class="underline-offset-4 hover:text-white hover:underline" href={INSTAGRAM} target="_blank" rel="noopener">Instagram @clinicaclimeq</a></li>
-            <li><a class="underline-offset-4 hover:text-white hover:underline" href="/privacidade.html">Política de Privacidade</a></li>
+        {
+          colunas.map((c) => (
+            <nav aria-label={c.titulo}>
+              <h2 class="titulo-3 mb-2.5 text-white">{c.titulo}</h2>
+              <ul>
+                {c.paginas.map((p) => (
+                  <li><a class={eloRodape} href={p.href}>{p.rotulo}</a></li>
+                ))}
+              </ul>
+            </nav>
+          ))
+        }
+        <div class="col-span-2 md:col-span-1">
+          <h2 class="titulo-3 mb-2.5 text-white">Contato</h2>
+          <p class="mb-1">Avenida Delfim Moreira, 598, 1º andar<br />Várzea, Teresópolis, RJ, 25953-235</p>
+          <ul>
+            <li><a class={eloRodape} href={linkWhatsApp()} target="_blank" rel="noopener">WhatsApp {WHATSAPP_VISIVEL}</a></li>
+            <li><a class={eloRodape} href={`tel:${TELEFONE}`}>Telefone {TELEFONE_VISIVEL}</a></li>
+            <li><a class={eloRodape} href={INSTAGRAM} target="_blank" rel="noopener">Instagram @clinicaclimeq</a></li>
+            <li><a class={eloRodape} href="/privacidade.html">Política de Privacidade</a></li>
           </ul>
         </div>
       </div>
-      <div class="border-t border-white/10">
-        <p class="mx-auto max-w-7xl px-4 py-5 text-sm sm:px-6 lg:px-8">
-          Em caso de emergência, procure o pronto-socorro mais próximo ou ligue 192 (SAMU).
-        </p>
-      </div>
+      <p class="conteudo mt-10 border-t border-white/15 pt-6">
+        Em caso de emergência, procure o pronto-socorro mais próximo ou ligue 192 (SAMU).
+      </p>
     </footer>
 
-    <slot name="fim" />
+    <BotaoZap class="fixed right-4 bottom-4 z-40 h-14 rounded-full border-2 border-white shadow-[0_12px_26px_-10px_rgb(13_43_26/0.8)]"
+      >WhatsApp 24h</BotaoZap
+    >
 
     <script>
-      // Linha por baixo do cabeçalho depois de rolar.
+      // Sombra por baixo do cabeçalho depois de rolar.
       const topo = document.getElementById("topo")
       const marcar = () => topo?.setAttribute("data-rolou", String(window.scrollY > 8))
       marcar()
       window.addEventListener("scroll", marcar, { passive: true })
+
+      // Secções aparecem uma vez, ao entrar na tela.
+      const olho = new IntersectionObserver(
+        (entradas) =>
+          entradas.forEach((e) => {
+            if (!e.isIntersecting) return
+            e.target.setAttribute("data-visto", "")
+            olho.unobserve(e.target)
+          }),
+        { rootMargin: "0px 0px -8% 0px" }
+      )
+      document.querySelectorAll(".surgir").forEach((el) => olho.observe(el))
     </script>
   </body>
 </html>

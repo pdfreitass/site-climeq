@@ -1,0 +1,17 @@
+---
+/* A serra de Teresópolis com o Dedo de Deus, a mesma que aparece dentro da cruz do logo. */
+interface Props {
+  clara?: boolean
+}
+const { clara = false } = Astro.props
+---
+
+<svg
+  class:list={["serra pointer-events-none absolute inset-x-0 -bottom-px block w-full", clara ? "h-[66px] md:h-[110px]" : "h-[74px] md:h-[150px]"]}
+  viewBox="0 0 1440 150"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+>
+  <path fill={clara ? "#cfe3d4" : "#2f8f47"} d="M0 118 90 96 170 108 270 74 340 92 430 62 520 88 610 70 700 96 800 80 880 98 960 72 1050 84 1130 60 1230 86 1330 66 1440 90V150H0Z"></path>
+  <path fill={clara ? "var(--background)" : "var(--mata)"} d="M0 138 120 120 230 130 350 108 450 122 560 100 640 112 720 92 768 98 800 74 826 78 846 56 866 60 878 22 888 8 899 12 906 40 912 66 934 72 958 60 984 88 1040 98 1120 90 1200 112 1310 104 1440 124V150H0Z"></path>
+</svg>

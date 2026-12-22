@@ -1,0 +1,22 @@
+---
+import BotaoZap from "@/components/BotaoZap.astro"
+
+interface Props {
+  titulo: string
+  texto: string
+  mensagem?: string
+  botao?: string
+}
+const { titulo, texto, mensagem, botao = "Agendar pelo WhatsApp" } = Astro.props
+---
+
+<section id="contato" class="bg-mata pt-16 pb-8 text-white md:pt-22 md:pb-10">
+  <div class="conteudo grid items-center gap-8 md:grid-cols-2 md:gap-20">
+    <h2 class="titulo-2 text-white">{titulo}</h2>
+    <div class="flex flex-col items-start gap-5">
+      <p class="text-lg text-mata-texto">{texto}</p>
+      <slot />
+      <BotaoZap variant="claro" mensagem={mensagem}>{botao}</BotaoZap>
+    </div>
+  </div>
+</section>

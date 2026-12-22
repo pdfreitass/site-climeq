@@ -1,0 +1,58 @@
+---
+import Layout from "@/layouts/main.astro"
+import BotaoZap from "@/components/BotaoZap.astro"
+import Cabecalho from "@/components/Cabecalho.astro"
+import EstadoRecepcao from "@/components/EstadoRecepcao"
+import { botao } from "@/components/ui/button"
+import { INSTAGRAM, linkWhatsApp, MAPA_EMBED, ROTA, TELEFONE, TELEFONE_VISIVEL, WHATSAPP_VISIVEL } from "@/lib/climeq"
+
+const elo = "underline underline-offset-4 hover:text-primary"
+---
+
+<Layout
+  titulo="Contato e localização · Climeq em Teresópolis"
+  descricao="Climeq: Avenida Delfim Moreira, 598, 1º andar, Várzea, Teresópolis, em frente ao shopping. WhatsApp 24 horas: (21) 98986-4137. Telefone: (21) 2742-1431."
+  caminho="/contato.html"
+>
+  <Cabecalho titulo="Contato e localização" texto="No centro de Teresópolis, em frente ao shopping." />
+  <section class="conteudo grid gap-10 pt-10 pb-20 md:grid-cols-2 md:gap-20 md:pb-28">
+    <div class="flex flex-col gap-7">
+      <dl class="flex flex-col gap-5 text-lg [&_dd]:font-medium [&_dt]:text-[0.93rem] [&_dt]:text-muted-foreground">
+        <div>
+          <dt>Endereço</dt>
+          <dd>Avenida Delfim Moreira, 598, 1º andar<br />Várzea, Teresópolis, RJ, 25953-235</dd>
+        </div>
+        <div>
+          <dt>WhatsApp</dt>
+          <dd><a class={elo} href={linkWhatsApp()} target="_blank" rel="noopener">{WHATSAPP_VISIVEL}</a></dd>
+          <dd class="text-base !font-normal text-muted-foreground">Atendimento 24 horas, todos os dias</dd>
+        </div>
+        <div>
+          <dt>Telefone</dt>
+          <dd><a class={elo} href={`tel:${TELEFONE}`}>{TELEFONE_VISIVEL}</a></dd>
+        </div>
+        <div>
+          <dt>Recepção, na clínica</dt>
+          <dd>Segunda a sexta, das 8h às 21h</dd>
+          <dd class="min-h-6"><EstadoRecepcao client:load className="text-base" /></dd>
+          <dd class="text-base !font-normal text-muted-foreground">A agenda de cada especialidade varia: consulte pelo WhatsApp.</dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd><a class={elo} href={INSTAGRAM} target="_blank" rel="noopener">@clinicaclimeq</a></dd>
+        </div>
+      </dl>
+      <div class="flex flex-wrap gap-3">
+        <BotaoZap />
+        <a class={botao({ variant: "outline", size: "xl" })} href={ROTA} target="_blank" rel="noopener">Traçar rota</a>
+        <a class={botao({ variant: "outline", size: "xl" })} href={`tel:${TELEFONE}`}>Ligar</a>
+      </div>
+    </div>
+    <iframe
+      title="Mapa: Climeq, Avenida Delfim Moreira, 598, Teresópolis"
+      src={MAPA_EMBED}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="h-80 w-full rounded-[18px] border bg-muted md:h-full md:min-h-[480px]"></iframe>
+  </section>
+</Layout>

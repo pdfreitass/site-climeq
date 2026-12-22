@@ -1,0 +1,33 @@
+---
+import Layout from "@/layouts/main.astro"
+import Cabecalho from "@/components/Cabecalho.astro"
+import Chamada from "@/components/Chamada.astro"
+import GaleriaFotos from "@/components/GaleriaFotos.astro"
+---
+
+<Layout
+  titulo="Estrutura · Por dentro da Climeq em Teresópolis"
+  descricao="Fotos reais da Climeq: recepção, consultórios, sala de fisioterapia, espaços para crianças e salas de espera, no centro de Teresópolis."
+  caminho="/estrutura.html"
+>
+  <Cabecalho titulo="Por dentro da Climeq" texto="Toque numa foto para ampliar." />
+  <section class="conteudo pt-8 pb-20 md:pb-28">
+    <GaleriaFotos
+      fotos={[
+        { nome: "recepcao", tamanho: "retrato" },
+        { nome: "mural", tamanho: "destaque" },
+        { nome: "consultorioRoxo", tamanho: "metade" },
+        { nome: "consultorioVerde", tamanho: "metade" },
+        { nome: "espacoInfantil", tamanho: "grande" },
+        { nome: "escada", tamanho: "estreito" },
+        { nome: "fisioterapia", tamanho: "par" },
+        { nome: "espera", tamanho: "par" },
+        { nome: "certificados", tamanho: "terco" },
+        { nome: "consultorioLilas", tamanho: "par" },
+        { nome: "salaSelva", tamanho: "par" },
+        { nome: "consultorioBranco", tamanho: "terco" },
+      ]}
+    />
+  </section>
+  <Chamada titulo="Venha conhecer de perto." texto="Estamos no 1º andar, em frente ao Shopping Teresópolis." />
+</Layout>

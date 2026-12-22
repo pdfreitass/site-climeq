@@ -1,0 +1,29 @@
+---
+import { Picture } from "astro:assets"
+import { FOTOS, type NomeFoto } from "@/lib/fotos"
+
+interface Props {
+  nome: NomeFoto
+  /** Largura ocupada na tela, para o navegador baixar o tamanho certo. */
+  sizes: string
+  class?: string
+  /** Só para a foto do topo da página: carrega já. */
+  prioridade?: boolean
+}
+
+const { nome, sizes, class: classe = "", prioridade = false } = Astro.props
+const { src, alt } = FOTOS[nome]
+const widths = [400, 640, 960].filter((l) => l < src.width).concat(src.width)
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={["avif", "webp"]}
+  widths={widths}
+  sizes={sizes}
+  loading={prioridade ? "eager" : "lazy"}
+  fetchpriority={prioridade ? "high" : "auto"}
+  pictureAttributes={{ class: "contents" }}
+  class:list={["size-full object-cover", classe]}
+/>

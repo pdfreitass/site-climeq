@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowRightIcon, SearchIcon, XIcon } from "lucide-react"
+import { SearchIcon, XIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
@@ -12,6 +12,7 @@ import {
   mensagemEspecialidade,
   mensagemProcura,
   normalizar,
+  paginaEspecialidade,
   type Categoria,
 } from "@/lib/climeq"
 
@@ -19,23 +20,11 @@ type Filtro = "todas" | Categoria
 
 const TEXTOS = ESPECIALIDADES.map((e) => normalizar(`${e.nome} ${e.desc} ${e.busca}`))
 
-/** Busca e filtro das especialidades. Os atalhos do topo mandam o evento "climeq:procurar". */
+/** Busca e filtro das especialidades. */
 export default function Especialidades() {
   const [busca, setBusca] = React.useState("")
   const [filtro, setFiltro] = React.useState<Filtro>("todas")
   const campo = React.useRef<HTMLInputElement>(null)
-
-  React.useEffect(() => {
-    function aoProcurar(e: Event) {
-      const termo = (e as CustomEvent<string>).detail ?? ""
-      setFiltro("todas")
-      setBusca(termo)
-    }
-    const pendente = (window as unknown as { climeqProcura?: string }).climeqProcura
-    if (pendente) setBusca(pendente)
-    window.addEventListener("climeq:procurar", aoProcurar)
-    return () => window.removeEventListener("climeq:procurar", aoProcurar)
-  }, [])
 
   const termos = normalizar(busca).split(/\s+/).filter(Boolean)
   const visiveis = ESPECIALIDADES.filter((e, i) => {
@@ -46,9 +35,9 @@ export default function Especialidades() {
   const contagem = visiveis.length === 1 ? "1 especialidade" : `${visiveis.length} especialidades`
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <InputGroup className="h-12 rounded-xl bg-card md:max-w-md">
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center">
+        <InputGroup className="h-13 flex-1 rounded-xl bg-card md:h-13">
           <InputGroupAddon>
             <SearchIcon />
           </InputGroupAddon>
@@ -57,7 +46,7 @@ export default function Especialidades() {
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            placeholder="Procure: coração, tireoide, pilates…"
+            placeholder="Procure: coração, tireoide, ansiedade…"
             aria-label="Procurar especialidade"
             aria-describedby="esp-contagem"
             autoComplete="off"
@@ -66,7 +55,7 @@ export default function Especialidades() {
           {busca && (
             <InputGroupAddon align="inline-end">
               <InputGroupButton
-                size="icon-xs"
+                size="icon-sm"
                 aria-label="Limpar a busca"
                 onClick={() => {
                   setBusca("")
@@ -84,52 +73,46 @@ export default function Especialidades() {
           value={filtro}
           onValueChange={(v) => v && setFiltro(v as Filtro)}
           variant="outline"
-          size="lg"
-          spacing={1}
+          spacing={2}
           aria-label="Filtrar por tipo"
-          className="w-full flex-wrap md:w-fit"
+          className="flex-wrap [&>*]:h-13 [&>*]:rounded-xl [&>*]:px-4.5 [&>*]:text-base [&>[data-state=on]]:border-mata [&>[data-state=on]]:bg-mata [&>[data-state=on]]:text-white"
         >
           <ToggleGroupItem value="todas">Todas</ToggleGroupItem>
           <ToggleGroupItem value="medica">Médicas</ToggleGroupItem>
-          <ToggleGroupItem value="terapia">Saúde e terapias</ToggleGroupItem>
+          <ToggleGroupItem value="terapia">Terapias</ToggleGroupItem>
         </ToggleGroup>
       </div>
 
-      <p id="esp-contagem" aria-live="polite" className="text-sm text-muted-foreground">
+      <p id="esp-contagem" aria-live="polite" className="text-muted-foreground">
         {contagem}
       </p>
 
       {visiveis.length > 0 ? (
-        <ul className="grid gap-px overflow-hidden rounded-2xl border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visiveis.map((e) => {
             const Icone = ICONES[e.icone]
-            const acao = e.tipo === "atendimento" ? "Agendar atendimento" : "Agendar consulta"
             return (
-              <li key={e.nome} className="flex animate-in bg-card duration-300 fade-in-0">
-                {/* O cartão inteiro abre o WhatsApp com a mensagem da especialidade. */}
-                <a
-                  href={linkWhatsApp(mensagemEspecialidade(e.assunto, e.tipo ?? "consulta"))}
-                  target="_blank"
-                  rel="noopener"
-                  aria-label={`${acao} de ${e.assunto} pelo WhatsApp`}
-                  className="group/esp flex w-full items-start gap-4 p-4 transition-colors outline-none hover:bg-[color-mix(in_oklch,var(--card),var(--secondary)_70%)] focus-visible:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-inset sm:p-5"
-                >
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary transition-[transform,background-color,color] duration-300 group-hover/esp:-rotate-6 group-hover/esp:bg-primary group-hover/esp:text-primary-foreground">
-                    {Icone && <Icone className="size-5" aria-hidden="true" />}
-                  </span>
-                  <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <h3 className="text-lg leading-snug font-semibold">{e.nome}</h3>
-                    <span className="text-sm text-muted-foreground">{e.desc}</span>
-                    <span className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                      <WhatsAppIcon className="size-4" />
-                      {acao}
-                      <ArrowRightIcon
-                        className="size-4 -translate-x-1 opacity-0 transition-all duration-300 group-hover/esp:translate-x-0 group-hover/esp:opacity-100"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </div>
-                </a>
+              <li
+                key={e.nome}
+                className="flex flex-col gap-2 rounded-[14px] border bg-card p-6 transition-[border-color,box-shadow] duration-200 hover:border-primary hover:shadow-[0_14px_30px_-22px_rgb(13_43_26/0.6)]"
+              >
+                {Icone && <Icone className="mb-1.5 size-7 text-primary" aria-hidden="true" />}
+                <h2 className="titulo-3">{e.nome}</h2>
+                <p className="text-[0.97rem] text-muted-foreground">{e.desc}</p>
+                <p className="mt-auto flex gap-5 text-[0.95rem]">
+                  <a
+                    className="elo"
+                    href={linkWhatsApp(mensagemEspecialidade(e.assunto, e.tipo))}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={`Agendar ${e.assunto} pelo WhatsApp`}
+                  >
+                    Agendar
+                  </a>
+                  <a className="elo" href={paginaEspecialidade(e)} aria-label={`Saber mais sobre ${e.nome}`}>
+                    Saber mais
+                  </a>
+                </p>
               </li>
             )
           })}

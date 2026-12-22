@@ -9,8 +9,8 @@ import { linkWhatsApp, TELEFONE, TELEFONE_VISIVEL } from "@/lib/climeq"
 
 export type ItemMenu = { href: string; rotulo: string }
 
-/** Menu do celular: abre um painel lateral com as secções e o WhatsApp. */
-export default function MenuCelular({ itens }: { itens: ItemMenu[] }) {
+/** Menu do celular: abre um painel lateral com as páginas e o WhatsApp. */
+export default function MenuCelular({ itens, atual }: { itens: ItemMenu[]; atual: string }) {
   const [aberto, setAberto] = React.useState(false)
 
   React.useEffect(() => {
@@ -23,7 +23,7 @@ export default function MenuCelular({ itens }: { itens: ItemMenu[] }) {
   return (
     <Sheet open={aberto} onOpenChange={setAberto}>
       <SheetTrigger asChild>
-        <Button variant="ghost" size="icon-lg" aria-label="Abrir menu" className="xl:hidden">
+        <Button variant="outline" size="icon-lg" aria-label="Abrir menu" className="size-11 xl:hidden">
           <MenuIcon />
         </Button>
       </SheetTrigger>
@@ -32,13 +32,13 @@ export default function MenuCelular({ itens }: { itens: ItemMenu[] }) {
           <SheetTitle className="font-heading text-xl">Climeq</SheetTitle>
           <SheetDescription>Clínica Médica Multidisciplinar</SheetDescription>
         </SheetHeader>
-        <nav aria-label="Seções do site" className="flex flex-col p-3">
+        <nav aria-label="Páginas do site" className="flex flex-col p-3">
           {itens.map((i) => (
             <a
               key={i.href}
               href={i.href}
-              onClick={() => setAberto(false)}
-              className="rounded-lg px-3 py-3 text-lg font-medium transition-colors hover:bg-muted"
+              aria-current={i.href === atual ? "page" : undefined}
+              className="rounded-lg px-3 py-3 text-lg font-medium transition-colors hover:bg-muted aria-[current=page]:text-primary"
             >
               {i.rotulo}
             </a>

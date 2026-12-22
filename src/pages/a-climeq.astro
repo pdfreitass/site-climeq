@@ -1,0 +1,50 @@
+---
+import Layout from "@/layouts/main.astro"
+import Cabecalho from "@/components/Cabecalho.astro"
+import Chamada from "@/components/Chamada.astro"
+import DraClaudia from "@/components/DraClaudia.astro"
+import Foto from "@/components/Foto.astro"
+import { ANOS, ESPECIALIDADES } from "@/lib/climeq"
+
+const motivos = [
+  { t: "Várias áreas juntas", d: `${ESPECIALIDADES.length} especialidades e terapias no mesmo endereço.` },
+  { t: "Preço acessível", d: "Consultas particulares a preço popular e convênio SulAmérica." },
+  { t: "Presencial e on-line", d: "Algumas especialidades também atendem on-line, quando disponível." },
+  { t: "Fácil de chegar", d: "No centro, em frente ao Shopping Teresópolis." },
+]
+---
+
+<Layout
+  titulo="A Climeq · Clínica multidisciplinar em Teresópolis"
+  descricao={`Há ${ANOS} anos em Teresópolis: médicos, psicólogos, nutricionistas e fisioterapeutas num só lugar, no centro da cidade, sob a direção da Dra. Claudia Lauand.`}
+  caminho="/a-climeq.html"
+>
+  <Cabecalho titulo={`Uma clínica que Teresópolis conhece há ${ANOS} anos.`} texto="Médicos, psicólogos, nutricionistas, fisioterapeutas e outros profissionais de saúde num só lugar." />
+  <section class="conteudo grid items-center gap-9 pt-10 pb-20 md:grid-cols-2 md:gap-20 md:pb-28">
+    <div class="surgir h-[480px] overflow-hidden rounded-[18px] md:h-[600px]">
+      <Foto nome="escada" sizes="(min-width: 768px) 45vw, 92vw" />
+    </div>
+    <div class="surgir flex flex-col gap-5">
+      <h2 class="titulo-2">A história está na escada da entrada.</h2>
+      <p class="text-lg text-muted-foreground">Quem sobe até o 1º andar vê, degrau por degrau, o que a Climeq oferece.</p>
+      <p class="text-lg text-muted-foreground">Você e a sua família são atendidos com atenção, perto de casa e com um valor justo.</p>
+    </div>
+  </section>
+  <section class="secao bg-muted">
+    <div class="surgir conteudo flex flex-col gap-9">
+      <h2 class="titulo-2">O que você encontra aqui</h2>
+      <ul class="grid gap-x-16 md:grid-cols-2">
+        {
+          motivos.map((m) => (
+            <li class="border-b py-5">
+              <h3 class="titulo-3">{m.t}</h3>
+              <p class="text-muted-foreground">{m.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <section class="secao"><DraClaudia /></section>
+  <Chamada titulo="Venha nos conhecer." texto="A recepção tira as suas dúvidas e encontra o melhor horário." />
+</Layout>

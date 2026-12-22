@@ -1,0 +1,20 @@
+---
+import { linkWhatsApp, mensagemExame, type Exame } from "@/lib/climeq"
+
+interface Props {
+  exames: Exame[]
+}
+---
+
+<ul class="w-full">
+  {
+    Astro.props.exames.map((x) => (
+      <li class="flex items-center justify-between gap-4 border-b py-2">
+        <span class="font-medium">{x.nome}</span>
+        <a class="elo" href={linkWhatsApp(mensagemExame(x.assunto))} target="_blank" rel="noopener" aria-label={`Informações sobre ${x.nome} pelo WhatsApp`}>
+          Informações
+        </a>
+      </li>
+    ))
+  }
+</ul>
