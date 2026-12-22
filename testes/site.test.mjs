@@ -50,3 +50,18 @@ test("o sitemap lista exatamente as páginas do site", opcoes, () => {
 test("nenhum rascunho nem dado por confirmar foi para o site", opcoes, () => {
   for (const { nome, html } of paginas) assert.doesNotMatch(html, /A confirmar|mockup|lorem|corpo clínico/i, nome)
 })
+
+test("a tela do recesso está só na página inicial, com as datas e o WhatsApp", opcoes, () => {
+  for (const { nome, html } of paginas) {
+    const [tela] = html.match(/<dialog id="recesso"[\s\S]*?<\/dialog>/) ?? []
+    if (nome !== "/index.html") {
+      assert.equal(tela, undefined, nome)
+      continue
+    }
+    const texto = tela.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
+    assert.match(texto, /24 de dezembro a 10 de janeiro/)
+    assert.match(texto, /Voltamos dia 11 de janeiro/)
+    assert.match(texto, /O WhatsApp funciona normalmente/)
+    assert.match(tela, /href="https:\/\/wa\.me\/5521989864137\?/)
+  }
+})

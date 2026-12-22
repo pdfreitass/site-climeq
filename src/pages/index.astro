@@ -8,6 +8,7 @@ import EstadoRecepcao from "@/components/EstadoRecepcao"
 import Foto from "@/components/Foto.astro"
 import GaleriaFotos from "@/components/GaleriaFotos.astro"
 import Serra from "@/components/Serra.astro"
+import TelaRecesso from "@/components/TelaRecesso.astro"
 import { ICONES } from "@/components/icones"
 import { botao } from "@/components/ui/button"
 import { ANOS, ESPECIALIDADES, GOOGLE_MAPS, INSTAGRAM, RECESSO, paginaEspecialidade } from "@/lib/climeq"
@@ -92,6 +93,8 @@ const jsonLd = {
       if (antigo) location.replace(antigo)
     </script>
   </Fragment>
+
+  <TelaRecesso />
 
   <section class="relative overflow-hidden bg-linear-to-b from-[#e8f1fb] to-background to-80%">
     <div class="conteudo md:grid md:min-h-[640px] md:grid-cols-[0.88fr_1fr]">

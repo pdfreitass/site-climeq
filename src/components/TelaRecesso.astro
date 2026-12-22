@@ -1,0 +1,108 @@
+---
+/* Tela cheia do recesso, na página inicial. Abre e deixa de abrir sozinha pelas datas de RECESSO (hora de Teresópolis).
+   Quem toca em "Ver o site" não a vê de novo enquanto a aba estiver aberta. */
+import BotaoZap from "@/components/BotaoZap.astro"
+import Serra from "@/components/Serra.astro"
+import { MENSAGENS, RECESSO } from "@/lib/climeq"
+
+const dia = (data: string) => Number(data.slice(8))
+const mes = (data: string) =>
+  new Date(`${data}T12:00:00Z`).toLocaleDateString("pt-BR", { month: "long", timeZone: "UTC" })
+const { inicio, fim, volta } = RECESSO
+---
+
+<dialog id="recesso" aria-labelledby="recesso-titulo" class="m-0 size-full max-h-none max-w-none overflow-y-auto bg-background p-0 text-foreground">
+  <div class="quadro relative flex min-h-full flex-col items-center justify-center overflow-hidden bg-linear-to-b from-[#e8f1fb] to-background px-5 text-center">
+    <img src="/img/logo-climeq-128.webp" width="84" height="84" alt="Climeq" class="logo" />
+    <h2 id="recesso-titulo" tabindex="-1" autofocus class="titulo-2 outline-none">Estamos em férias coletivas</h2>
+
+    <p class="flex items-start justify-center gap-5 font-heading text-mata md:gap-9">
+      <span>
+        <strong class="numero">{dia(inicio)}</strong>
+        <span class="block text-lg font-medium md:text-xl">de {mes(inicio)}</span>
+      </span>
+      <span class="numero-meio">a</span>
+      <span>
+        <strong class="numero">{dia(fim)}</strong>
+        <span class="block text-lg font-medium md:text-xl">de {mes(fim)}</span>
+      </span>
+    </p>
+
+    <p class="text-lg">Voltamos dia <strong class="whitespace-nowrap">{dia(volta)} de {mes(volta)}</strong>. Boas festas!</p>
+
+    <div class="zap flex w-full max-w-[40rem] flex-col items-center">
+      <p class="text-lg text-muted-foreground">
+        <strong class="text-foreground sm:block">O WhatsApp funciona normalmente.</strong> Tire dúvidas ou agende sua consulta.
+      </p>
+      <div class="flex w-full items-center justify-center gap-x-7 gap-y-1.5 max-sm:flex-col">
+        <BotaoZap mensagem={MENSAGENS.recesso} class="max-sm:w-full">Falar pelo WhatsApp</BotaoZap>
+        <form method="dialog"><button class="elo cursor-pointer">Ver o site</button></form>
+      </div>
+    </div>
+
+    <div class="montanha pointer-events-none absolute inset-x-0 bottom-0" aria-hidden="true">
+      <Serra />
+      {/* Na ponta do Dedo de Deus: 888 de 1440 no desenho da serra. */}
+      <svg class="estrela absolute top-[5%] left-[61.67%]" viewBox="0 0 24 24" fill="#c59a3f">
+        <path d="M12 .6l3.1 7.8 8.4.5-6.5 5.3 2.2 8.1L12 17.7l-7.2 4.6L7 14.2.5 8.9l8.4-.5z"></path>
+      </svg>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline define:vars={{ inicio, fim }}>
+  const tela = document.getElementById("recesso")
+  // "sv-SE" escreve a data como ano-mês-dia, igual às datas do recesso.
+  const hoje = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo" }).format(new Date())
+  let vista = false
+  try { vista = sessionStorage.getItem("recesso-visto") === fim } catch {}
+  if (hoje >= inicio && hoje <= fim && !vista) tela.showModal()
+  tela.addEventListener("close", () => {
+    try { sessionStorage.setItem("recesso-visto", fim) } catch {}
+  })
+</script>
+
+<style>
+  /* Tudo acompanha a altura da tela, para caber sem rolar em celular pequeno e em notebook baixo. */
+  .quadro {
+    --serra: clamp(50px, 10vh, 74px);
+    --estrela: 28px;
+    --espaco: clamp(0.7rem, 2.3vh, 1.75rem);
+    --numero: clamp(4rem, min(11vw, 14vh), 8rem);
+    gap: var(--espaco);
+    padding-block: clamp(1rem, 3vh, 2.5rem) calc(var(--serra) + var(--estrela) + 0.5rem);
+  }
+  @media (min-width: 768px) {
+    .quadro {
+      --serra: clamp(74px, 16vh, 150px);
+      --estrela: 40px;
+    }
+  }
+  .logo { width: clamp(3.25rem, 9.5vh, 5.25rem); height: auto; }
+  .zap { gap: var(--espaco); padding-top: var(--espaco); border-top: 1px solid #c59a3f; }
+  .montanha { height: var(--serra); }
+  .montanha :global(.serra) { height: 100%; }
+  .numero,
+  .numero-meio {
+    display: block;
+    font-size: var(--numero);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 700;
+  }
+  .numero-meio {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: calc(var(--numero) * 0.95);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .estrela { width: var(--estrela); height: var(--estrela); transform: translate(-50%, -88%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .estrela { animation: acender 700ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both; }
+  }
+  @keyframes acender {
+    from { opacity: 0; transform: translate(-50%, -88%) scale(0.4); }
+  }
+  /* A página de trás não rola enquanto a tela está aberta. */
+  :global(html:has(#recesso[open])) { overflow: hidden; }
+</style>

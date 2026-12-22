@@ -60,4 +60,5 @@ forem apagados, a página aparece sem estilo. Por isso a publicação copia os `
   Publicado no mesmo dia; a cópia do site anterior ficou em `/var/www/climeq-site.antes-20261202`.
 - 22/12/2026: redesenho em várias páginas, com as fotos reais da clínica, uma página por especialidade, os 30 anos e o
   CRM da Dra. Claudia. A cópia do site anterior ficou em `/var/www/climeq-site.antes-20261222`.
-  No mesmo dia entrou o recesso de 24/12 a 10/01 (`RECESSO` em `src/lib/climeq.ts`; o aviso some sozinho em 11/01).
+  No mesmo dia entrou o recesso de 24/12 a 10/01 (`RECESSO` em `src/lib/climeq.ts`): aviso na recepção e tela cheia na
+  página inicial (`TelaRecesso.astro`). Os dois aparecem e somem sozinhos; para outro recesso, basta mudar as datas.

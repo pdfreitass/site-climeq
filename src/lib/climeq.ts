@@ -19,6 +19,7 @@ export const MENSAGENS = {
     "Olá! Acessei o site da Climeq e gostaria de agendar uma consulta com a Dra. Claudia Lauand. Poderiam me ajudar com os horários disponíveis?",
   ipe: "Olá! Acessei o site da Climeq e gostaria de informações sobre o Projeto Ipê, com a Alessandra Tappes.",
   pedidoExame: "Olá! Acessei o site da Climeq e gostaria de enviar um pedido médico para marcar um exame.",
+  recesso: "Olá! Acessei o site da Climeq e gostaria de tirar uma dúvida ou agendar uma consulta.",
   sulamerica:
     "Olá! Acessei o site da Climeq e tenho o convênio SulAmérica. Gostaria de informações para agendar.",
 }
