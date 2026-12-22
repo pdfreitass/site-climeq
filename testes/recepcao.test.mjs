@@ -34,7 +34,7 @@ test("24 e 31 de dezembro: horário a confirmar", () => {
 })
 
 test("recesso de 24/12/2026 a 10/01/2027: fechada, e diz o dia da volta", () => {
-  const aviso = "Em recesso de 24/12 a 10/01. A recepção volta dia 11/01, às 8h."
+  const aviso = "Em recesso de 24/12 a 10/01. A recepção volta dia 11/01, às 8h. O WhatsApp continua atendendo."
   assert.equal(em("2026-12-23T20:59").aberta, true)
   for (const quando of ["2026-12-23T21:30", "2026-12-24T00:00", "2026-12-25T10:00", "2027-01-01T10:00", "2027-01-06T10:00", "2027-01-10T23:59"]) {
     const e = em(quando)

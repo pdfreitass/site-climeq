@@ -195,7 +195,7 @@ const emRecesso = (dia: number) => {
 const diaMes = (data: string) => `${data.slice(8)}/${data.slice(5, 7)}`
 const AVISO_RECESSO = {
   aberta: false,
-  texto: `Em recesso de ${diaMes(RECESSO.inicio)} a ${diaMes(RECESSO.fim)}. A recepção volta dia ${diaMes(RECESSO.volta)}, às 8h.`,
+  texto: `Em recesso de ${diaMes(RECESSO.inicio)} a ${diaMes(RECESSO.fim)}. A recepção volta dia ${diaMes(RECESSO.volta)}, às 8h. O WhatsApp continua atendendo.`,
   curto: "Em recesso",
 }
 
